@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Swasti ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<audio id="bgMusic" loop>
+    <source src="assets/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =========================
+     PARTICLES
+========================= -->
+
+<div id="particles"></div>
+
+<!-- =========================
+     ROOM 1
+     CASTLE ENTRANCE
+========================= -->
+
+<section id="entrance" class="room active">
+
+    <div class="moon"></div>
+
+    <div class="castle-overlay"></div>
+
+    <div class="castle-content">
+
+        <p class="welcome-text">
+            Welcome To My Heart's Castle
+        </p>
+
+        <h1 class="main-title">
+            SWASTI ❤️
+        </h1>
+
+        <p class="hero-description">
+
+            A magical journey created for the
+            most beautiful soul I know.
+
+            <br><br>
+
+            Every room inside this castle
+            holds a memory, a feeling,
+            a dream, or a reason
+            why you mean so much to me.
+
+        </p>
+
+        <button
+        class="magic-btn"
+        onclick="nextRoom('entrance','queenHall')">
+
+            Open The Castle ❤️
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     ROOM 2
+     QUEEN GALLERY
+========================= -->
+
+<section id="queenHall" class="room">
+
+    <div class="room-overlay"></div>
+
+    <div class="room-content">
+
+        <p class="section-tag">
+
+            👑 ROYAL GALLERY
+
+        </p>
+
+        <h2 class="section-title">
+
+            The Queen Of This Castle 👑
+
+        </h2>
+
+        <p class="section-description">
+
+            Every beautiful thing in this castle
+            exists because of you.
+
+            <br><br>
+
+            Every wall carries a masterpiece.
+
+            <br>
+
+            And every masterpiece
+            carries the same name...
+
+            <br><br>
+
+            <span class="highlight">
+
+                SWASTI ❤️
+
+            </span>
+
+        </p>
+
+        <!-- PHOTO GRID -->
+
+        <div class="gallery-grid">
+
+            <!-- PHOTO 1 -->
+
+            <div class="photo-card">
+
+                <div class="photo-frame">
+
+                    <img
+                    src="assets/swasti1.jpg"
+                    alt="Swasti">
+
+                </div>
+
+                <h3>
+
+                    The Smile
+                    That Brightens Everything
+
+                </h3>
+
+            </div>
+
+            <!-- PHOTO 2 -->
+
+            <div class="photo-card">
+
+                <div class="photo-frame">
+
+                    <img
+                    src="assets/swasti2.jpg"
+                    alt="Swasti">
+
+                </div>
+
+                <h3>
+
+                    The Eyes
+                    I Could Look At Forever
+
+                </h3>
+
+            </div>
+
+            <!-- PHOTO 3 -->
+
+            <div class="photo-card">
+
+                <div class="photo-frame">
+
+                    <img
+                    src="assets/swasti3.jpg"
+                    alt="Swasti">
+
+                </div>
+
+                <h3>
+
+                    The Person
+                    Who Makes Life Better
+
+                </h3>
+
+            </div>
+
+            <!-- PHOTO 4 -->
+
+            <div class="photo-card">
+
+                <div class="photo-frame">
+
+                    <img
+                    src="assets/swasti4.jpg"
+                    alt="Swasti">
+
+                </div>
+
+                <h3>
+
+                    The Reason
+                    Behind So Many Smiles
+
+                </h3>
+
+            </div>
+
+            <!-- PHOTO 5 -->
+
+            <div class="photo-card">
+
+                <div class="photo-frame">
+
+                    <img
+                    src="assets/swasti5.jpg"
+                    alt="Swasti">
+
+                </div>
+
+                <h3>
+
+                    My Favorite
+                    Human Being
+
+                </h3>
+
+            </div>
+
+            <!-- PHOTO 6 -->
+
+            <div class="photo-card">
+
+                <div class="photo-frame">
+
+                    <img
+                    src="assets/swasti6.jpg"
+                    alt="Swasti">
+
+                </div>
+
+                <h3>
+
+                    The Queen
+                    Of This Entire Castle
+
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="room-buttons">
+
+            <button
+            class="magic-btn"
+            onclick="nextRoom('queenHall','reasonsBook')">
+
+                Enter The Hall Of Reasons ❤️
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     PART 1 END
+     NEXT:
+     REASONS BOOK
+     LETTER ROOM
+========================= -->
+<!-- =========================
+     ROOM 3
+     HALL OF 1000 REASONS
+========================= -->
+
+<section id="reasonsBook" class="room">
+
+    <div class="room-overlay"></div>
+
+    <div class="room-content">
+
+        <p class="section-tag">
+            ❤️ MAGIC LIBRARY
+        </p>
+
+        <h2 class="section-title">
+            1000 Reasons Why My Heart Chose You
+        </h2>
+
+        <p class="section-description">
+
+            Some people spend their whole lives
+            searching for someone special.
+
+            <br><br>
+
+            I got lucky...
+
+            <br>
+
+            Because I found you.
+
+        </p>
+
+        <div class="magic-book">
+
+            <div class="book-page">
+
+                <h3 id="reasonNumber">
+                    Reason #1
+                </h3>
+
+                <p id="reasonText">
+                    Tari Smile 😊
+                </p>
+
+            </div>
+
+            <button
+            class="magic-btn"
+            onclick="nextReason()">
+
+                Next Reason ❤️
+
+            </button>
+
+        </div>
+
+        <div class="room-buttons">
+
+            <button
+            class="magic-btn"
+            onclick="nextRoom('reasonsBook','lettersRoom')">
+
+                Enter The Chamber Of Letters 💌
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     ROOM 4
+     CHAMBER OF LETTERS
+========================= -->
+
+<section id="lettersRoom" class="room">
+
+    <div class="room-overlay"></div>
+
+    <div class="room-content">
+
+        <p class="section-tag">
+            💌 LETTER CHAMBER
+        </p>
+
+        <h2 class="section-title">
+            Words I Never Want To Leave Unsaid
+        </h2>
+
+        <p class="section-description">
+
+            Some feelings are difficult to say.
+
+            <br>
+
+            So I wrote them here.
+
+        </p>
+
+        <!-- LETTER 1 -->
+
+        <div class="letter-card">
+
+            <h3>
+                💌 Tane Malya Pachi
+            </h3>
+
+            <p>
+
+                Dear Swasti,
+
+                <br><br>
+
+                Kyaarek hu vicharu chu ke ek person
+                ketlo difference lavi sake life ma.
+
+                <br><br>
+
+                Pachi taro khayal aave che.
+
+                <br><br>
+
+                Tane malya pehla pan divaso hata,
+                pan have divaso ma excitement che.
+
+                <br><br>
+
+                Pehla pan smile karto hato,
+                pan have koi khas reason hoy che.
+
+                <br><br>
+
+                Tu aavi ane life ma kai dramatic
+                change nathi thayu...
+
+                <br><br>
+
+                Pan nani nani vastu sundar
+                lagva lagi.
+
+                <br><br>
+
+                Ane sachu kahu...
+
+                <br><br>
+
+                E sundarta nu naam Swasti che ❤️
+
+            </p>
+
+        </div>
+
+        <!-- LETTER 2 -->
+
+        <div class="letter-card">
+
+            <h3>
+                💌 Mari Favorite Person
+            </h3>
+
+            <p>
+
+                Dear Swasti,
+
+                <br><br>
+
+                Mane tara sathe perfect moments karta
+                pan vadhu tara sathe ordinary moments game che.
+
+                <br><br>
+
+                Karan ke ordinary moments pan
+                special bani jai che.
+
+                <br><br>
+
+                Kyaarek bas vaat karvi.
+
+                <br>
+
+                Kyaarek bas hasvu.
+
+                <br>
+
+                Kyaarek kai khas na hoy pan sathe hoye.
+
+                <br><br>
+
+                Aa badhu mara mate priceless che.
+
+                <br><br>
+
+                Duniya ma ghana loko hase.
+
+                <br><br>
+
+                Pan je shanti tari sathe vaat kari ne
+                male che,
+
+                e bije kyaay nathi malti.
+
+                <br><br>
+
+                Tu mara dil ni
+                favorite notification che ❤️
+
+            </p>
+
+        </div>
+
+        <!-- LETTER 3 -->
+
+        <div class="letter-card">
+
+            <h3>
+                💌 Every Lifetime
+            </h3>
+
+            <p>
+
+                Dear Swasti,
+
+                <br><br>
+
+                Jo life ek vaar nahi pan hajaar vaar male...
+
+                <br><br>
+
+                Toh pan hu fari thi tane j shodhish.
+
+                <br><br>
+
+                Karan ke hu maanta nathi ke
+                koi pan story perfect hoy che.
+
+                <br><br>
+
+                Pan ketlak loko story ne beautiful
+                banavi de che.
+
+                <br><br>
+
+                Mari story ma e person tu che.
+
+                <br><br>
+
+                Tu smile kare toh divas saras lage.
+
+                <br>
+
+                Tu khush hoy toh badhu saru lage.
+
+                <br>
+
+                Tu sad hoy toh kai pan saru nathi lagtu.
+
+                <br><br>
+
+                Maybe aa j love ni
+                simplest definition che ❤️
+
+            </p>
+
+        </div>
+
+        <!-- SECRET LETTER -->
+
+        <div class="secret-envelope">
+
+    <div class="envelope-cover">
+
+        <div class="envelope-icon">
+            💌
+        </div>
+
+        <h3>
+            The Letter I Could Never Give You
+        </h3>
+
+        <p>
+            Tap To Open
+        </p>
+
+    </div>
+
+    <div class="secret-letter hidden-letter">
+
+            <p class="secret-note">
+
+                This letter was always meant for you.
+
+            </p>
+
+            <div class="secret-letter">
+
+                <h4>
+                    ❤️ Happy Girlfriend Day ❤️
+                </h4>
+
+                <p>
+
+                    My Dear Swasti,
+
+                    <br><br>
+
+                    Mane khabar nathi ke aa letter
+                    ketlo perfect che,
+                    pan aa hu mara dil thi lakhi rahyo chu.
+
+                    <br><br>
+
+                    Tu mara life ma aavi pachi
+                    ghanu badhu badlai gayu che.
+
+                    <br><br>
+
+                    Tari sathe vaat karu chu tyare
+                    maro mood automatically better thai jai che.
+
+                    <br><br>
+
+                    Koi pan divas ketlo pan hectic hoy,
+                    tari ek smile ene thodo sundar banaavi de che.
+
+                    <br><br>
+
+                    Tari care,
+                    tari vaat karvani style,
+                    tari hasi
+                    ane tari sathe spend karelo darek moment
+                    mara mate khub special che.
+
+                    <br><br>
+
+                    Aapde haju nana chhiye,
+                    etle future ma su thase e koi nathi jantu.
+
+                    <br><br>
+
+                    Pan atyare hu etlu jarur janu chu
+                    ke tu mara mate khub important che.
+
+                    <br><br>
+
+                    Mei tane khub pyaar karu chu
+                    ane hu hamesha tari happiness jovu mangu chu.
+
+                    <br><br>
+
+                    Tyare pan jyare tu aa letter vachshe,
+                    tyare bas etlu yaad rakhje...
+
+                    <br><br>
+
+                    Ke aa duniya ma koi evo che
+                    je tane genuinely pyaar kare che.
+
+                    <br><br>
+
+                    Ane e vyakti hu chu. ❤️
+
+                    <br><br>
+
+                    Thank You mara life no part banva mate.
+
+                    <br><br>
+
+                    Happy Girlfriend Day Once Again ❤️
+
+                    <br><br>
+
+                    I Love You So Much Meri Jaan.
+
+                    <br><br>
+
+                    Always Yours,
+
+                    <br><br>
+
+                    Jinang ❤️
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="room-buttons">
+
+            <button
+            class="magic-btn"
+            onclick="nextRoom('lettersRoom','roseGarden')">
+
+                Enter The Rose Garden 🌹
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     PART 2 END
+     NEXT:
+     ROSE GARDEN
+     DREAM ROOM
+     FINAL TOWER
+========================= -->
+<!-- =========================
+     ROOM 5
+     ENCHANTED ROSE GARDEN
+========================= -->
+
+<section id="roseGarden" class="room">
+
+    <div class="room-overlay"></div>
+
+    <div class="room-content">
+
+        <p class="section-tag">
+            🌹 ENCHANTED GARDEN
+        </p>
+
+        <h2 class="section-title">
+            A Garden Blooming With Love
+        </h2>
+
+        <p class="section-description">
+
+            Every rose in this garden
+            hides a special gift.
+
+            <br><br>
+
+            Click each rose
+            and discover it.
+
+        </p>
+
+        <div class="rose-grid">
+
+            <div class="rose" data-gift="🍫 Virtual Chocolate Just For You">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="🤗 100 Warm Hugs">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="💋 1000 Sweet Kisses">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="🧸 Cute Teddy Bear">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="👑 A Queen's Crown">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="❤️ Unlimited Love Coupon">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="💌 Secret Love Note">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="💍 Promise Ring">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="⭐ A Star Named Swasti">
+                🌹
+            </div>
+
+            <div class="rose" data-gift="❤️ You Are My Favorite Person">
+                🌹
+            </div>
+
+        </div>
+
+        <div class="room-buttons">
+
+            <button
+            class="magic-btn"
+            onclick="nextRoom('roseGarden','futureRoom')">
+
+                Continue To Our Dreams ⭐
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     ROOM 6
+     HALL OF DREAMS
+========================= -->
+
+<section id="futureRoom" class="room">
+
+    <div class="room-overlay"></div>
+
+    <div class="room-content">
+
+        <p class="section-tag">
+            ⭐ HALL OF DREAMS
+        </p>
+
+        <h2 class="section-title">
+            Dreams I Wish To Live With You
+        </h2>
+
+        <p class="section-description">
+
+            These are not just dreams.
+
+            <br><br>
+
+            These are moments
+            I want to experience with you.
+
+        </p>
+
+        <div class="dream-grid">
+
+            <div class="dream-card">
+
+                ✈️
+
+                <h3>
+                    Travel Together
+                </h3>
+
+            </div>
+
+            <div class="dream-card">
+
+                🎬
+
+                <h3>
+                    Movie Nights
+                </h3>
+
+            </div>
+
+            <div class="dream-card">
+
+                🌙
+
+                <h3>
+                    Long Walks
+                </h3>
+
+            </div>
+
+            <div class="dream-card">
+
+                📸
+
+                <h3>
+                    More Memories
+                </h3>
+
+            </div>
+
+            <div class="dream-card">
+
+                😊
+
+                <h3>
+                    More Smiles
+                </h3>
+
+            </div>
+
+            <div class="dream-card">
+
+                ❤️
+
+                <h3>
+                    Forever Together
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="room-buttons">
+
+            <button
+            class="magic-btn"
+            onclick="nextRoom('futureRoom','finalTower')">
+
+                Climb The Final Tower 👑
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     ROOM 7
+     FINAL TOWER
+========================= -->
+
+<section id="finalTower" class="room">
+
+    <div class="room-overlay"></div>
+
+    <div class="room-content">
+
+        <p class="section-tag">
+            👑 FINAL TOWER
+        </p>
+
+        <h1 class="final-title">
+
+            SWASTI ❤️
+
+        </h1>
+
+        <p class="final-message">
+
+            Out of all the people
+            in all the worlds...
+
+            <br><br>
+
+            I would still choose you.
+
+            <br><br>
+
+            Every smile.
+
+            <br>
+
+            Every laugh.
+
+            <br>
+
+            Every conversation.
+
+            <br>
+
+            Every memory.
+
+            <br><br>
+
+            I would choose them again.
+
+            <br><br>
+
+            Because somehow...
+
+            <br><br>
+
+            Life feels brighter
+            when you are in it.
+
+            <br><br>
+
+            Thank You
+            for being part of my story.
+
+            <br><br>
+
+            Thank You
+            for being you.
+
+            <br><br>
+
+            ❤️
+
+        </p>
+
+        <button
+        id="foreverBtn"
+        class="magic-btn">
+
+            Forever & Always ❤️
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     GIFT MODAL
+========================= -->
+
+<div id="giftModal" class="gift-modal">
+
+    <div class="gift-box">
+
+        <span
+        class="close-modal">
+
+            ×
+
+        </span>
+
+        <h2>
+            🎁 Gift Found
+        </h2>
+
+        <p id="giftText">
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- =========================
+     FIREWORKS CANVAS
+========================= -->
+
+<canvas id="fireworks"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>
