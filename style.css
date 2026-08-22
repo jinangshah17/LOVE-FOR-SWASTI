@@ -1,1695 +1,1789 @@
-/* ==================================================
-   SWASTI CASTLE WEBSITE
-   PART 1
-================================================== */
-
-/* =========================
-   GOOGLE FONTS
-========================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Cinzel:wght@400;500;600;700&display=swap');
-
-/* =========================
-   RESET
-========================= */
+/* ===================================
+GOOGLE FONT RESET
+=================================== */
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
 }
 
 html{
-    scroll-behavior:smooth;
+overflow-x:hidden;
 }
 
 body{
 
-    overflow-x:hidden;
-
-    background:#000;
-
-    color:white;
-
-    font-family:'Cinzel',serif;
+font-family:'Cinzel',serif;
+background:#07050d;
+color:white;
+overflow-x:hidden;
 
 }
 
-/* =========================
-   PARTICLES
-========================= */
+/* ===================================
+SCROLLBAR
+=================================== */
 
-#particles{
+::-webkit-scrollbar{
+width:10px;
+}
 
-    position:fixed;
+::-webkit-scrollbar-track{
+background:#0a0812;
+}
 
-    width:100%;
-    height:100%;
+::-webkit-scrollbar-thumb{
 
-    top:0;
-    left:0;
+background:linear-gradient(
+180deg,
+#ff8ad8,
+#ffd37a
+);
 
-    pointer-events:none;
-
-    z-index:1;
+border-radius:20px;
 
 }
 
-/* =========================
-   ROOMS
-========================= */
+/* ===================================
+GLOBAL
+=================================== */
 
-.room{
+.container{
 
-    width:100%;
-    min-height:100vh;
-
-    display:none;
-
-    position:relative;
-
-    overflow:hidden;
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
+width:90%;
+max-width:1400px;
+margin:auto;
+position:relative;
+z-index:10;
 
 }
 
-.room.active{
+section{
+position:relative;
+}
 
-    display:flex;
+/* ===================================
+NAVBAR
+=================================== */
 
-    justify-content:center;
-    align-items:center;
+.navbar{
 
-    animation:fadeRoom 1.3s ease;
+position:fixed;
+top:20px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:92%;
+
+height:80px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 35px;
+
+background:
+rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border:1px solid
+rgba(255,255,255,.15);
+
+border-radius:25px;
+
+z-index:9999;
+
+box-shadow:
+0 0 30px rgba(0,0,0,.4);
 
 }
 
-@keyframes fadeRoom{
+/* LOGO */
 
-    from{
+.logo{
+display:flex;
+flex-direction:column;
+}
 
-        opacity:0;
-        transform:scale(1.04);
+.logo-top{
 
-    }
-
-    to{
-
-        opacity:1;
-        transform:scale(1);
-
-    }
+font-size:.85rem;
+letter-spacing:2px;
+color:#ffd37a;
 
 }
 
-/* =========================
-   OVERLAYS
-========================= */
+.logo-name{
+
+font-family:'Great Vibes',cursive;
+
+font-size:2rem;
+
+color:#ff9fe2;
+
+text-shadow:
+0 0 20px #ff9fe2;
+
+}
+
+/* LINKS */
+
+.nav-links{
+
+display:flex;
+gap:28px;
+
+list-style:none;
+
+}
+
+.nav-links a{
+
+text-decoration:none;
+color:white;
+
+font-size:.9rem;
+
+transition:.4s;
+
+position:relative;
+
+}
+
+.nav-links a:hover{
+
+color:#ffd37a;
+
+}
+
+.nav-links a::after{
+
+content:'';
+
+position:absolute;
+
+left:0;
+bottom:-8px;
+
+width:0;
+height:2px;
+
+background:#ffd37a;
+
+transition:.4s;
+
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.menu-btn{
+
+display:none;
+
+font-size:2rem;
+cursor:pointer;
+
+}
+
+/* ===================================
+HERO SECTION
+=================================== */
+
+.hero{
+
+height:100vh;
+
+background:
+url("assets/castle-bg.jpg");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+/* DARK ROMANTIC OVERLAY */
+
+.hero-overlay{
+
+position:absolute;
+inset:0;
+
+background:
+
+linear-gradient(
+180deg,
+rgba(0,0,0,.35),
+rgba(15,0,20,.55),
+rgba(0,0,0,.75)
+);
+
+}
+
+/* ===================================
+FOG
+=================================== */
+
+.fog{
+
+position:absolute;
+inset:0;
+
+pointer-events:none;
+
+opacity:.22;
+
+filter:blur(60px);
+
+}
+
+.fog1{
+
+background:
+radial-gradient(
+circle at 20% 40%,
+white,
+transparent 30%
+);
+
+animation:fog1 20s linear infinite;
+
+}
+
+.fog2{
+
+background:
+radial-gradient(
+circle at 80% 50%,
+white,
+transparent 35%
+);
+
+animation:fog2 25s linear infinite;
+
+}
+
+.fog3{
+
+background:
+radial-gradient(
+circle at 50% 80%,
+white,
+transparent 30%
+);
+
+animation:fog3 30s linear infinite;
+
+}
+
+@keyframes fog1{
+
+from{
+transform:translateX(-10%);
+}
+
+to{
+transform:translateX(10%);
+}
+
+}
+
+@keyframes fog2{
+
+from{
+transform:translateX(10%);
+}
+
+to{
+transform:translateX(-10%);
+}
+
+}
+
+@keyframes fog3{
+
+from{
+transform:translateY(-8%);
+}
+
+to{
+transform:translateY(8%);
+}
+
+}
+
+/* ===================================
+HERO CONTENT
+=================================== */
+
+.hero-content{
+
+position:relative;
+z-index:10;
+
+text-align:center;
+
+max-width:900px;
+
+}
+
+.welcome{
+
+letter-spacing:5px;
+
+font-size:1rem;
+
+color:#ffd37a;
+
+margin-bottom:15px;
+
+}
+
+.hero-content h1{
+
+font-size:6rem;
+line-height:1.1;
+
+font-weight:700;
+
+text-transform:uppercase;
+
+text-shadow:
+0 0 20px rgba(255,255,255,.3),
+0 0 50px rgba(255,135,210,.3);
+
+}
+
+.hero-content h1 span{
+
+display:block;
+
+font-family:'Great Vibes',cursive;
+
+font-size:7rem;
+
+color:#ff9fe2;
+
+text-transform:none;
+
+}
+
+.heart-divider{
+
+font-size:2rem;
+
+margin:20px 0;
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+50%{
+transform:scale(1.2);
+}
+
+}
+
+.hero-text{
+
+font-size:1.2rem;
+
+line-height:1.9;
+
+color:#f1f1f1;
+
+max-width:700px;
+
+margin:auto;
+
+}
+
+/* ===================================
+ROYAL BUTTON
+=================================== */
+
+.hero-btn{
+
+margin-top:40px;
+
+padding:18px 45px;
+
+border:none;
+
+cursor:pointer;
+
+font-size:1rem;
+
+font-weight:700;
+
+border-radius:50px;
+
+background:
+
+linear-gradient(
+135deg,
+#ffd37a,
+#ff9fe2
+);
+
+color:#111;
+
+transition:.5s;
+
+box-shadow:
+0 10px 35px
+rgba(255,170,220,.4);
+
+}
+
+.hero-btn:hover{
+
+transform:
+translateY(-8px)
+scale(1.05);
+
+box-shadow:
+0 20px 50px
+rgba(255,170,220,.5);
+
+}
+
+/* ===================================
+ROOM PREVIEW
+=================================== */
+
+.preview{
+
+padding:120px 0;
+
+background:
+linear-gradient(
+180deg,
+#090611,
+#12091d
+);
+
+}
+
+.preview h2{
+
+text-align:center;
+
+font-size:3rem;
+
+margin-bottom:70px;
+
+color:#ffd37a;
+
+}
+
+.preview-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:30px;
+
+}
+
+.preview-card{
+
+background:
+rgba(255,255,255,.05);
+
+backdrop-filter:blur(10px);
+
+border-radius:25px;
+
+overflow:hidden;
+
+border:1px solid
+rgba(255,255,255,.08);
+
+transition:.5s;
+
+position:relative;
+
+}
+
+.preview-card:hover{
+
+transform:
+translateY(-15px)
+rotateX(5deg);
+
+}
+
+.preview-card img{
+
+width:100%;
+height:260px;
+
+object-fit:cover;
+
+display:block;
+
+}
+
+.preview-number{
+
+position:absolute;
+
+top:15px;
+right:15px;
+
+width:50px;
+height:50px;
+
+border-radius:50%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:
+linear-gradient(
+135deg,
+#ffd37a,
+#ff9fe2
+);
+
+color:#111;
+font-weight:bold;
+
+}
+
+.preview-card h3{
+
+padding:20px;
+
+font-size:1.5rem;
+
+}
+
+.preview-card p{
+
+padding:
+0 20px 25px;
+
+color:#d8d8d8;
+
+}
+/* ===================================
+ROOM SECTIONS
+=================================== */
+
+.room-section{
+
+position:relative;
+
+min-height:100vh;
+
+padding:120px 0;
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+overflow:hidden;
+
+}
 
 .room-overlay{
 
-    position:absolute;
+position:absolute;
+inset:0;
 
-    inset:0;
+background:
 
-    background:
-    linear-gradient(
-    rgba(0,0,0,.45),
-    rgba(0,0,0,.75)
-    );
-
-    z-index:2;
-
-}
-
-.castle-overlay{
-
-    position:absolute;
-
-    inset:0;
-
-    background:
-    linear-gradient(
-    rgba(0,0,0,.35),
-    rgba(0,0,0,.80)
-    );
-
-    z-index:2;
+linear-gradient(
+180deg,
+rgba(0,0,0,.45),
+rgba(15,0,25,.65),
+rgba(0,0,0,.85)
+);
 
 }
 
-/* =========================
-   CONTENT
-========================= */
-
-.room-content,
-.castle-content{
-
-    position:relative;
-
-    z-index:10;
-
-    width:90%;
-    max-width:1200px;
-
-    text-align:center;
-
-}
-
-/* =========================
-   CASTLE ENTRANCE
-========================= */
-
-#entrance{
-
-    background:
-    linear-gradient(
-    rgba(0,0,0,.20),
-    rgba(0,0,0,.65)
-    ),
-    url("assets/castle-bg.jpg");
-
-    background-size: 60%;
-    background-repeat: no-repeat;
-    background-position: center center;
-
-}
-
-/* =========================
-   MOON
-========================= */
-
-.moon{
-
-    width:220px;
-    height:220px;
-
-    border-radius:50%;
-
-    background:white;
-
-    position:absolute;
-
-    right:10%;
-    top:10%;
-
-    filter:blur(1px);
-
-    box-shadow:
-    0 0 50px white,
-    0 0 120px white,
-    0 0 200px white;
-
-    animation:
-    moonGlow 4s infinite ease-in-out;
-
-    z-index:3;
-
-}
-
-@keyframes moonGlow{
-
-    0%{
-
-        transform:scale(1);
-
-    }
-
-    50%{
-
-        transform:scale(1.08);
-
-    }
-
-    100%{
-
-        transform:scale(1);
-
-    }
-
-}
-
-/* =========================
-   HERO TEXT
-========================= */
-
-.welcome-text{
-
-    font-size:1.2rem;
-
-    letter-spacing:4px;
-
-    margin-bottom:25px;
-
-    color:#f5d7ff;
-
-    animation:
-    fadeUp 1.5s ease;
-
-}
-
-.main-title{
-
-    font-family:'Parisienne',cursive;
-
-    font-size:8rem;
-
-    color:white;
-
-    text-shadow:
-    0 0 15px #fff,
-    0 0 35px #ff7edb,
-    0 0 70px #ff7edb;
-
-    margin-bottom:30px;
-
-    animation:
-    titleFloat 4s infinite ease-in-out;
-
-}
-
-.hero-description{
-
-    max-width:850px;
-
-    margin:auto;
-
-    line-height:2;
-
-    font-size:1.1rem;
-
-    color:#f3f3f3;
-
-    margin-bottom:50px;
-
-}
-
-/* =========================
-   TITLE FLOAT
-========================= */
-
-@keyframes titleFloat{
-
-    0%{
-
-        transform:
-        translateY(0);
-
-    }
-
-    50%{
-
-        transform:
-        translateY(-15px);
-
-    }
-
-    100%{
-
-        transform:
-        translateY(0);
-
-    }
-
-}
-
-@keyframes fadeUp{
-
-    from{
-
-        opacity:0;
-
-        transform:
-        translateY(40px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:
-        translateY(0);
-
-    }
-
-}
-
-/* =========================
-   MAGIC BUTTON
-========================= */
-
-.magic-btn{
-
-    border:none;
-
-    outline:none;
-
-    cursor:pointer;
-
-    padding:
-    18px 45px;
-
-    border-radius:50px;
-
-    font-size:1rem;
-
-    font-weight:700;
-
-    color:white;
-
-    background:
-    linear-gradient(
-    135deg,
-    #ff4fc6,
-    #ff89d9
-    );
-
-    box-shadow:
-    0 0 20px rgba(255,79,198,.5),
-    0 0 40px rgba(255,79,198,.4);
-
-    transition:.4s;
-
-}
-
-.magic-btn:hover{
-
-    transform:
-    translateY(-6px)
-    scale(1.05);
-
-    box-shadow:
-    0 0 30px rgba(255,79,198,.8),
-    0 0 70px rgba(255,79,198,.5);
-
-}
-
-/* =========================
-   SECTION HEADINGS
-========================= */
+/* ===================================
+SECTION HEADINGS
+=================================== */
 
 .section-tag{
 
-    color:#ff9fe6;
+text-align:center;
 
-    letter-spacing:3px;
+letter-spacing:4px;
 
-    margin-bottom:20px;
+font-size:.9rem;
 
-    font-size:1rem;
+color:#ffd37a;
+
+margin-bottom:15px;
+
+position:relative;
+z-index:10;
 
 }
 
 .section-title{
 
-    font-size:4rem;
+text-align:center;
 
-    margin-bottom:30px;
+font-size:4rem;
 
-    color:white;
+line-height:1.2;
 
-    text-shadow:
-    0 0 20px rgba(255,255,255,.3);
+margin-bottom:25px;
 
-}
+position:relative;
+z-index:10;
 
-.section-description{
-
-    max-width:900px;
-
-    margin:auto;
-
-    line-height:2;
-
-    font-size:1.1rem;
-
-    margin-bottom:60px;
-
-    color:#f1f1f1;
+text-shadow:
+0 0 25px rgba(255,255,255,.2);
 
 }
 
-.highlight{
+.section-title span{
 
-    color:#ff9fe6;
+display:block;
 
-    font-size:1.3em;
+font-family:'Great Vibes',cursive;
 
-}
+font-size:5rem;
 
-/* =========================
-   ROOM BUTTONS
-========================= */
+color:#ff9fe2;
 
-.room-buttons{
-
-    margin-top:60px;
+margin-top:10px;
 
 }
 
-/* =========================
-   SCROLLBAR
-========================= */
+.section-subtitle{
 
-::-webkit-scrollbar{
+max-width:900px;
 
-    width:10px;
+margin:auto;
 
-}
+text-align:center;
 
-::-webkit-scrollbar-track{
+line-height:2;
 
-    background:#111;
+font-size:1.1rem;
 
-}
+color:#ececec;
 
-::-webkit-scrollbar-thumb{
+margin-bottom:70px;
 
-    background:#ff67d0;
-
-    border-radius:50px;
-
-}
-/* ==================================================
-   SWASTI CASTLE WEBSITE
-   PART 2
-================================================== */
-
-/* =========================
-   QUEEN GALLERY
-========================= */
-
-#queenHall{
-
-    background:
-    linear-gradient(
-    rgba(0,0,0,.45),
-    rgba(0,0,0,.75)
-    ),
-    url("assets/queen-room.jpg");
-
-    background-size: 70%;
-    background-repeat: no-repeat;
-    background-position: center center;
+position:relative;
+z-index:10;
 
 }
 
-/* =========================
-   GALLERY GRID
-========================= */
+/* ===================================
+QUEEN ROOM
+=================================== */
 
+#queenRoom{
 
-.gallery-grid{
-
-    width:100%;
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(280px,1fr));
-
-    gap:40px;
-
-    margin-top:50px;
+background-image:
+url("assets/queen-room.jpg");
 
 }
 
-.photo-card{
+/* GALLERY */
 
-    width:380px;
+.queen-gallery{
 
-    max-width:100%;
+display:grid;
 
-}
+grid-template-columns:
+repeat(3,1fr);
 
-/* =========================
-   PHOTO CARD
-========================= */
+gap:35px;
 
-.photo-card{
-
-    position:relative;
-
-    padding:20px;
-
-    border-radius:25px;
-
-    backdrop-filter:blur(12px);
-
-    background:
-    rgba(255,255,255,.08);
-
-    border:
-    1px solid rgba(255,255,255,.15);
-
-    transition:.6s;
-
-    transform-style:preserve-3d;
+position:relative;
+z-index:10;
 
 }
 
+/* CARD */
 
-.photo-card{
-    perspective:1000px;
-}
+.queen-card{
 
-.photo-card{
-    perspective:1000px;
-}
+background:
+rgba(255,255,255,.06);
 
-.photo-card:hover{
-    transform:
-    rotateY(15deg)
-    rotateX(8deg)
-    translateY(-15px)
-    scale(1.03);
-}
+backdrop-filter:blur(14px);
 
-.photo-card h3{
+border-radius:25px;
 
-    margin-top:20px;
+overflow:hidden;
 
-    line-height:1.7;
+border:1px solid
+rgba(255,255,255,.08);
 
-    color:#fff;
+transition:.5s;
 
-    font-size:1rem;
+transform-style:
+preserve-3d;
 
 }
 
-/* =========================
-   PHOTO FRAME
-========================= */
+.queen-card:hover{
 
-.photo-frame{
+transform:
+translateY(-15px)
+rotateX(6deg)
+scale(1.02);
 
-    overflow:hidden;
-
-    border-radius:20px;
-
-    border:
-    4px solid rgba(255,255,255,.15);
+box-shadow:
+0 20px 50px
+rgba(255,150,220,.18);
 
 }
 
-.photo-frame{
+/* FRAME */
 
-    display:flex;
+.queen-frame{
 
-    justify-content:center;
+height:420px;
 
-    align-items:center;
+overflow:hidden;
 
-    overflow:hidden;
-
-    border-radius:20px;
+position:relative;
 
 }
 
-.photo-frame img{
+.queen-frame::before{
 
-    width:100%;
-    height:420px;
+content:'';
 
-    object-fit:cover;
+position:absolute;
 
-    object-position:center 20%;;
+inset:0;
 
-    display:block;
+background:
 
-    transition:1s;
+linear-gradient(
+to top,
+rgba(0,0,0,.3),
+transparent
+);
 
-}
-
-.photo-card:hover img{
-
-    transform:scale(1.08);
-
-}
-
-/* =========================
-   REASONS HALL
-========================= */
-
-#reasonsBook{
-
-    background:
-    linear-gradient(
-    rgba(0,0,0,.55),
-    rgba(0,0,0,.82)
-    ),
-    url("assets/library-room.jpg");
-
-    
-    background-size: 100%;
-    background-repeat: no-repeat;
-    background-position: center center;
-}
-
-/* =========================
-   MAGIC BOOK
-========================= */
-
-.magic-book{
-
-    width:100%;
-    max-width:700px;
-
-    margin:auto;
+z-index:2;
 
 }
 
-.book-page{
+.queen-frame img{
 
-    background:
-    linear-gradient(
-    #fff8e8,
-    #f7ead0
-    );
+width:100%;
+height:100%;
 
-    color:#222;
+object-fit:cover;
 
-    padding:70px;
+object-position:center;
 
-    border-radius:20px;
+display:block;
 
-    min-height:350px;
-
-    box-shadow:
-    0 20px 60px rgba(0,0,0,.4);
-
-    margin-bottom:40px;
-
-    position:relative;
-
-    overflow:hidden;
+transition:1s;
 
 }
 
-.book-page::before{
+.queen-card:hover img{
 
-    content:"";
-
-    position:absolute;
-
-    left:50%;
-
-    top:0;
-
-    width:2px;
-    height:100%;
-
-    background:
-    rgba(0,0,0,.08);
+transform:scale(1.08);
 
 }
 
-#reasonNumber{
+.queen-card h3{
 
-    font-size:2rem;
+padding:25px 20px 10px;
 
-    margin-bottom:40px;
+font-size:1.5rem;
 
-    color:#7c2d12;
+text-align:center;
 
-}
-
-#reasonText{
-
-    font-size:1.8rem;
-
-    line-height:1.8;
-
-    transition:.5s;
+color:#ffd37a;
 
 }
 
-/* =========================
-   LETTER ROOM
-========================= */
+.queen-card p{
 
-#lettersRoom{
+padding:
+0 20px 30px;
 
-    background:
-    linear-gradient(
-    rgba(0,0,0,.55),
-    rgba(0,0,0,.82)
-    ),
-    url("assets/letters-room.jpg");
+text-align:center;
 
-    background-size: 200%;
-    background-repeat: no-repeat;
-    background-position: center center;
+line-height:1.8;
+
+color:#dddddd;
 
 }
 
-/* =========================
-   LETTER CARD
-========================= */
+/* ===================================
+REASONS HALL
+=================================== */
 
-.letter-card{
+.reasons-room{
 
-    max-width:900px;
-
-    margin:40px auto;
-
-    text-align:left;
-
-    padding:45px;
-
-    border-radius:25px;
-
-    background:
-    rgba(255,255,255,.08);
-
-    backdrop-filter:blur(15px);
-
-    border:
-    1px solid rgba(255,255,255,.15);
-
-    transition:.5s;
+background-image:
+url("assets/library-room.jpg");
 
 }
 
-.letter-card:hover{
+/* REASONS GRID */
 
-    transform:
-    translateY(-10px);
+.reasons-grid{
 
-    box-shadow:
-    0 15px 50px rgba(255,105,180,.25);
+display:grid;
 
-}
+grid-template-columns:
+repeat(4,1fr);
 
-.letter-card h3{
+gap:25px;
 
-    margin-bottom:25px;
+margin-top:40px;
 
-    color:#ffb7eb;
-
-    font-size:1.7rem;
+position:relative;
+z-index:10;
 
 }
 
-.letter-card p{
+/* REASON CARD */
 
-    line-height:2.1;
+.reason-card{
 
-    color:#f2f2f2;
+padding:25px;
 
-    font-size:1.05rem;
+text-align:center;
 
-}
+font-size:1rem;
 
-/* =========================
-   SECRET ENVELOPE
-========================= */
+font-weight:600;
 
-.secret-envelope{
+border-radius:18px;
 
-    max-width:1000px;
+background:
+rgba(255,255,255,.06);
 
-    margin:80px auto;
+backdrop-filter:blur(12px);
 
-    padding:60px;
+border:1px solid
+rgba(255,255,255,.08);
 
-    border-radius:30px;
+transition:.4s;
 
-    text-align:left;
-
-    position:relative;
-
-    overflow:hidden;
-
-    background:
-    linear-gradient(
-    rgba(255,255,255,.08),
-    rgba(255,255,255,.03)
-    );
-
-    backdrop-filter:blur(18px);
-
-    border:
-    2px solid rgba(255,255,255,.18);
-
-    box-shadow:
-    0 20px 80px rgba(255,0,128,.18);
+cursor:pointer;
 
 }
 
-.secret-envelope::before{
+.reason-card:hover{
 
-    content:"🔒";
+transform:
+translateY(-8px)
+scale(1.03);
 
-    position:absolute;
+background:
+rgba(255,255,255,.12);
 
-    right:25px;
-    top:15px;
-
-    font-size:3rem;
-
-}
-
-.secret-envelope h3{
-
-    color:#ffd1f1;
-
-    font-size:2rem;
-
-    margin-bottom:20px;
+box-shadow:
+0 10px 30px
+rgba(255,170,220,.18);
 
 }
 
-.secret-note{
+/* ===================================
+LOVE NOTE
+=================================== */
 
-    color:#ffb6e8;
+.love-note{
 
-    margin-bottom:40px;
+max-width:1000px;
 
-    font-style:italic;
+margin:
+80px auto 0;
 
-}
+padding:50px;
 
-/* =========================
-   SECRET LETTER
-========================= */
+border-radius:30px;
 
-.secret-letter{
+background:
+rgba(255,255,255,.05);
 
-    padding:40px;
+backdrop-filter:blur(15px);
 
-    border-radius:20px;
+border:1px solid
+rgba(255,255,255,.08);
 
-    background:
-    rgba(0,0,0,.25);
+text-align:center;
 
-}
-
-.secret-letter h4{
-
-    text-align:center;
-
-    margin-bottom:35px;
-
-    font-size:2rem;
-
-    color:#fff;
+position:relative;
+z-index:10;
 
 }
 
-.secret-letter p{
+.love-note h3{
 
-    line-height:2.2;
+font-size:2rem;
 
-    color:#f7f7f7;
+margin-bottom:25px;
 
-    font-size:1.08rem;
-
-}
-
-/* =========================
-   LETTER ANIMATION
-========================= */
-
-.letter-card,
-.secret-envelope{
-
-    animation:
-    letterFloat 6s ease-in-out infinite;
+color:#ffd37a;
 
 }
 
-@keyframes letterFloat{
+.love-note p{
 
-    0%{
+font-size:1.15rem;
 
-        transform:
-        translateY(0);
+line-height:2.1;
 
-    }
-
-    50%{
-
-        transform:
-        translateY(-8px);
-
-    }
-
-    100%{
-
-        transform:
-        translateY(0);
-
-    }
-
-}
-/* ==================================================
-   SWASTI CASTLE WEBSITE
-   PART 3
-================================================== */
-
-/* =========================
-   ROSE GARDEN
-========================= */
-
-#roseGarden{
-
-    background:
-    linear-gradient(
-    rgba(0,0,0,.45),
-    rgba(0,0,0,.80)
-    ),
-    url("assets/rose-garden.jpg");
-
-    background-size: 80%;
-    background-repeat: no-repeat;
-    background-position: center center;
+color:#eeeeee;
 
 }
 
-/* =========================
-   ROSE GRID
-========================= */
+/* ===================================
+FLOATING GLOW
+=================================== */
+
+.love-note::before{
+
+content:'';
+
+position:absolute;
+
+width:250px;
+height:250px;
+
+border-radius:50%;
+
+background:
+rgba(255,155,220,.15);
+
+filter:blur(90px);
+
+top:-60px;
+left:-60px;
+
+}
+
+.love-note::after{
+
+content:'';
+
+position:absolute;
+
+width:220px;
+height:220px;
+
+border-radius:50%;
+
+background:
+rgba(255,211,122,.12);
+
+filter:blur(80px);
+
+right:-50px;
+bottom:-50px;
+
+}
+/* ===================================
+LETTERS ROOM
+=================================== */
+
+.letters-room{
+background-image:url("assets/letters-room.jpg");
+}
+
+.envelope-wrapper{
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+margin-top:60px;
+
+position:relative;
+z-index:10;
+
+}
+
+.envelope{
+
+width:420px;
+max-width:90%;
+
+height:280px;
+
+position:relative;
+
+cursor:pointer;
+
+transition:.8s;
+
+perspective:1000px;
+
+}
+
+.envelope.open{
+
+height:auto;
+
+}
+
+.envelope-front{
+
+position:absolute;
+inset:0;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#ffd37a,
+#ffb8e8
+);
+
+color:#111;
+
+border-radius:20px;
+
+font-size:3rem;
+
+font-weight:bold;
+
+box-shadow:
+0 20px 50px rgba(0,0,0,.35);
+
+transition:.8s;
+
+z-index:5;
+
+}
+
+.envelope.open .envelope-front{
+
+transform:
+rotateX(180deg);
+
+opacity:0;
+
+pointer-events:none;
+
+}
+
+.envelope-front h3{
+
+font-size:1.1rem;
+margin-top:15px;
+
+}
+
+.envelope-letter{
+
+opacity:0;
+
+transform:
+translateY(30px);
+
+transition:.8s;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+padding:40px;
+
+border-radius:25px;
+
+line-height:2;
+
+}
+
+.envelope.open .envelope-letter{
+
+opacity:1;
+
+transform:
+translateY(0);
+
+}
+
+.envelope-letter h2{
+
+color:#ffd37a;
+
+text-align:center;
+
+margin-bottom:25px;
+
+font-size:2rem;
+
+}
+
+/* ===================================
+ROSE GARDEN
+=================================== */
+
+.garden-room{
+background-image:url("assets/rose-garden.jpg");
+}
 
 .rose-grid{
 
-    display:grid;
+display:grid;
 
-    grid-template-columns:
-    repeat(auto-fit,minmax(130px,1fr));
+grid-template-columns:
+repeat(3,1fr);
 
-    gap:30px;
+gap:40px;
 
-    max-width:900px;
+margin-top:60px;
 
-    margin:auto;
-
-    margin-top:50px;
+position:relative;
+z-index:10;
 
 }
 
 .rose{
 
-    width:130px;
-    height:130px;
+height:180px;
 
-    margin:auto;
+display:flex;
+justify-content:center;
+align-items:center;
 
-    display:flex;
+font-size:5rem;
 
-    justify-content:center;
-    align-items:center;
+cursor:pointer;
 
-    font-size:4rem;
+border-radius:25px;
 
-    border-radius:50%;
+background:
+rgba(255,255,255,.06);
 
-    cursor:pointer;
+backdrop-filter:blur(10px);
 
-    transition:.5s;
-
-    background:
-    rgba(255,255,255,.08);
-
-    backdrop-filter:blur(12px);
-
-    border:
-    1px solid rgba(255,255,255,.15);
-
-    box-shadow:
-    0 0 25px rgba(255,0,100,.25);
-
-    animation:
-    roseFloat 4s infinite ease-in-out;
+transition:.5s;
 
 }
 
 .rose:hover{
 
-    transform:
-    scale(1.15)
-    rotate(10deg);
-
-    box-shadow:
-    0 0 40px rgba(255,0,100,.7);
+transform:
+translateY(-15px)
+scale(1.08);
 
 }
 
-@keyframes roseFloat{
+.gift-popup{
 
-    0%{
-        transform:translateY(0);
-    }
+position:fixed;
 
-    50%{
-        transform:translateY(-10px);
-    }
+top:50%;
+left:50%;
 
-    100%{
-        transform:translateY(0);
-    }
+transform:
+translate(-50%,-50%);
+
+padding:40px 50px;
+
+font-size:2rem;
+
+text-align:center;
+
+border-radius:25px;
+
+background:
+linear-gradient(
+135deg,
+#ffd37a,
+#ff9fe2
+);
+
+color:#111;
+
+font-weight:bold;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:.5s;
+
+z-index:99999;
 
 }
 
-/* =========================
-   DREAM HALL
-========================= */
+.gift-popup.show{
 
-#futureRoom{
-
-    background:
-    linear-gradient(
-    rgba(0,0,0,.50),
-    rgba(0,0,0,.80)
-    ),
-    url("assets/dream-room.jpg");
-
-    background-size: 90%;
-    background-repeat: no-repeat;
-    background-position: center center;
+opacity:1;
 
 }
 
-/* =========================
-   DREAM GRID
-========================= */
+/* ===================================
+DREAM ROOM
+=================================== */
+
+.dream-room{
+background-image:url("assets/dream-room.jpg");
+}
 
 .dream-grid{
 
-    display:grid;
+display:grid;
 
-    grid-template-columns:
-    repeat(auto-fit,minmax(250px,1fr));
+grid-template-columns:
+repeat(4,1fr);
 
-    gap:35px;
+gap:30px;
 
-    margin-top:60px;
+margin-top:60px;
+
+position:relative;
+z-index:10;
 
 }
 
 .dream-card{
 
-    padding:50px 30px;
+padding:40px 25px;
 
-    border-radius:25px;
+text-align:center;
 
-    background:
-    rgba(255,255,255,.08);
+border-radius:25px;
 
-    backdrop-filter:blur(12px);
+background:
+rgba(255,255,255,.06);
 
-    border:
-    1px solid rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
 
-    transition:.5s;
-
-    font-size:3rem;
+transition:.5s;
 
 }
 
 .dream-card:hover{
 
-    transform:
-    translateY(-12px);
-
-    box-shadow:
-    0 20px 50px rgba(255,255,255,.15);
+transform:
+translateY(-15px);
 
 }
 
 .dream-card h3{
 
-    margin-top:20px;
+font-size:1.5rem;
 
-    font-size:1.2rem;
+margin:
+20px 0;
 
-    color:white;
-
-}
-
-/* =========================
-   FINAL TOWER
-========================= */
-
-#finalTower{
-
-    background:
-    linear-gradient(
-    rgba(0,0,0,.35),
-    rgba(0,0,0,.80)
-    ),
-    url("assets/tower-room.jpg");
-
-    background-size: 50%;
-    background-repeat: no-repeat;
-    background-position: center center;
+color:#ffd37a;
 
 }
 
-/* =========================
-   FINAL TITLE
-========================= */
+.dream-card p{
+
+line-height:1.8;
+
+}
+
+.dream-card{
+
+font-size:3rem;
+
+}
+
+/* ===================================
+FOREVER TOWER
+=================================== */
+
+.tower-room{
+
+background-image:url("assets/tower-room.jpg");
+
+text-align:center;
+
+}
+
+.final-content{
+
+max-width:1000px;
+
+}
 
 .final-title{
 
-    font-family:'Parisienne',cursive;
+font-size:5rem;
 
-    font-size:9rem;
+line-height:1.2;
 
-    margin-bottom:40px;
+margin-bottom:35px;
 
-    color:white;
-
-    text-shadow:
-    0 0 20px white,
-    0 0 40px #ff7adf,
-    0 0 80px #ff7adf,
-    0 0 120px #ff7adf;
-
-    animation:
-    finalGlow 4s infinite ease-in-out;
+text-shadow:
+0 0 30px rgba(255,255,255,.25);
 
 }
 
-@keyframes finalGlow{
+.final-text{
 
-    0%{
+font-size:1.25rem;
 
-        transform:scale(1);
+line-height:2.2;
 
-    }
+max-width:850px;
 
-    50%{
-
-        transform:scale(1.05);
-
-    }
-
-    100%{
-
-        transform:scale(1);
-
-    }
+margin:auto;
 
 }
 
-.final-message{
+.final-heart{
 
-    max-width:900px;
+font-size:5rem;
 
-    margin:auto;
+margin:40px 0;
 
-    line-height:2.2;
-
-    font-size:1.15rem;
-
-    color:white;
-
-    margin-bottom:60px;
+animation:
+heartbeat 2s infinite;
 
 }
 
-/* =========================
-   GIFT MODAL
-========================= */
+@keyframes heartbeat{
 
-.gift-modal{
-
-    position:fixed;
-
-    inset:0;
-
-    display:none;
-
-    justify-content:center;
-    align-items:center;
-
-    background:
-    rgba(0,0,0,.75);
-
-    z-index:99999;
+50%{
+transform:scale(1.2);
+}
 
 }
 
-.gift-box{
+.signature{
 
-    width:90%;
-    max-width:600px;
+font-family:
+'Great Vibes',
+cursive;
 
-    padding:50px;
+font-size:3.5rem;
 
-    border-radius:30px;
+color:#ff9fe2;
 
-    text-align:center;
-
-    background:
-    rgba(255,255,255,.10);
-
-    backdrop-filter:blur(18px);
-
-    border:
-    1px solid rgba(255,255,255,.15);
+margin-top:30px;
 
 }
 
-.gift-box h2{
+/* ===================================
+FOOTER
+=================================== */
 
-    margin-bottom:25px;
+.footer{
 
-    color:#ffd4f4;
+padding:80px 20px;
 
-}
+text-align:center;
 
-#giftText{
-
-    font-size:1.2rem;
-
-    line-height:2;
-
-}
-
-.close-modal{
-
-    position:absolute;
-
-    right:20px;
-    top:10px;
-
-    cursor:pointer;
-
-    font-size:2rem;
+background:
+linear-gradient(
+180deg,
+#08050f,
+#000
+);
 
 }
 
-/* =========================
-   FIREWORKS
-========================= */
+.footer h2{
 
-#fireworks{
+font-size:2rem;
 
-    position:fixed;
+margin-bottom:15px;
 
-    inset:0;
-
-    width:100%;
-    height:100%;
-
-    pointer-events:none;
-
-    z-index:999;
+color:#ffd37a;
 
 }
 
-/* =========================
-   FLOATING EFFECT
-========================= */
+.footer p{
 
-.photo-card,
-.dream-card,
-.rose{
-
-    animation:
-    softFloat 5s infinite ease-in-out;
+color:#bbb;
 
 }
 
-@keyframes softFloat{
+/* ===================================
+PARTICLES
+=================================== */
 
-    0%{
-        transform:translateY(0);
-    }
+#particles{
 
-    50%{
-        transform:translateY(-8px);
-    }
+position:fixed;
 
-    100%{
-        transform:translateY(0);
-    }
+inset:0;
 
-}
+pointer-events:none;
 
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:1200px){
-
-    .main-title{
-        font-size:6rem;
-    }
-
-    .final-title{
-        font-size:7rem;
-    }
+z-index:1;
 
 }
 
-@media(max-width:900px){
+/* ===================================
+MOBILE RESPONSIVE
+=================================== */
 
-    .main-title{
-        font-size:4.5rem;
-    }
+@media(max-width:1100px){
 
-    .final-title{
-        font-size:5rem;
-    }
+.preview-grid,
+.queen-gallery{
 
-    .section-title{
-        font-size:2.8rem;
-    }
+grid-template-columns:
+repeat(2,1fr);
 
-    .moon{
+}
 
-        width:140px;
-        height:140px;
+.reasons-grid{
 
-    }
+grid-template-columns:
+repeat(2,1fr);
+
+}
+
+.dream-grid{
+
+grid-template-columns:
+repeat(2,1fr);
+
+}
 
 }
 
 @media(max-width:768px){
 
-    .section-title{
+.nav-links{
 
-        font-size:2.3rem;
-
-    }
-
-    .hero-description,
-    .section-description{
-
-        font-size:1rem;
-
-        line-height:1.8;
-
-    }
-
-    .book-page{
-
-        padding:40px 25px;
-
-    }
-
-    .letter-card{
-
-        padding:30px;
-
-    }
-
-    .secret-envelope{
-
-        padding:30px;
-
-    }
+display:none;
 
 }
 
-@media(max-width:600px){
+.menu-btn{
 
-    .main-title{
-
-        font-size:3.5rem;
-
-    }
-
-    .final-title{
-
-        font-size:3.8rem;
-
-    }
-
-    .magic-btn{
-
-        width:100%;
-
-        padding:18px;
-
-    }
-
-    .rose{
-
-        width:100px;
-        height:100px;
-
-        font-size:3rem;
-
-    }
-
-    .photo-frame img{
-
-        height:320px;
-
-    }
+display:block;
 
 }
 
-@media(max-width:450px){
+.hero-content h1{
 
-    .main-title{
-
-        font-size:3rem;
-
-    }
-
-    .final-title{
-
-        font-size:3rem;
-
-    }
-
-    .section-title{
-
-        font-size:2rem;
-
-    }
+font-size:3rem;
 
 }
-@media(max-width:768px){
 
-    .room-content,
-    .castle-content{
+.hero-content h1 span{
 
-        width:95%;
+font-size:4rem;
 
-    }
+}
 
-    .section-title{
+.section-title{
 
-        font-size:2rem;
+font-size:2.5rem;
 
-        line-height:1.3;
+}
 
-    }
+.section-title span{
 
-    .hero-description,
-    .section-description{
+font-size:3rem;
 
-        font-size:.95rem;
+}
 
-        line-height:1.8;
+.final-title{
 
-    }
+font-size:3rem;
 
-    .gallery-grid{
+}
 
-        grid-template-columns:1fr;
+.preview-grid,
+.queen-gallery,
+.reasons-grid,
+.rose-grid,
+.dream-grid{
 
-        gap:25px;
+grid-template-columns:1fr;
 
-    }
+}
 
-    .dream-grid{
+.navbar{
 
-        grid-template-columns:1fr;
+height:75px;
 
-    }
+padding:0 20px;
 
-    .rose-grid{
+}
 
-        grid-template-columns:
-        repeat(2,1fr);
+.logo-name{
 
-    }
+font-size:1.6rem;
 
-    .photo-frame img{
+}
 
-        height:280px;
+.hero-text{
 
-    }
+font-size:1rem;
 
-    .letter-card{
+}
 
-        padding:25px;
+.hero-btn{
 
-    }
+padding:15px 30px;
 
-    .secret-envelope{
+}
 
-        padding:25px;
+.queen-frame{
 
-    }
+height:320px;
 
-    .book-page{
+}
 
-        padding:30px 20px;
+.final-heart{
 
-    }
+font-size:4rem;
 
-    #reasonText{
+}
 
-        font-size:1.3rem;
+.signature{
 
-    }
+font-size:2.5rem;
+
+}
 
 }
 
 @media(max-width:480px){
 
-    .main-title{
+.hero{
 
-        font-size:2.7rem;
-
-    }
-
-    .final-title{
-
-        font-size:2.8rem;
-
-    }
-
-    .magic-btn{
-
-        width:100%;
-
-    }
-
-    .rose{
-
-        width:90px;
-        height:90px;
-
-        font-size:2.5rem;
-
-    }
-
-}
-.envelope-cover{
-
-    position:relative;
-
-    overflow:hidden;
-
-    transform-origin:top center;
+padding:0 20px;
 
 }
 
-.envelope-cover.open{
+.hero-content h1{
 
-    animation:
-    openEnvelope 1s forwards;
-
-}
-
-@keyframes openEnvelope{
-
-    0%{
-        transform:rotateX(0);
-    }
-
-    100%{
-        transform:rotateX(-120deg);
-        opacity:0;
-    }
+font-size:2.4rem;
 
 }
 
+.hero-content h1 span{
 
-.envelope-cover:hover{
-
-    transform:
-    scale(1.03);
+font-size:3.2rem;
 
 }
 
-.envelope-icon{
+.section-title{
 
-    font-size:5rem;
-
-    margin-bottom:20px;
+font-size:2rem;
 
 }
 
-.hidden-letter{
+.final-title{
 
-    display:none;
-
-}
-
-.secret-letter.show{
-
-    display:block;
-
-    animation:
-    fadeLetter .8s ease;
+font-size:2.2rem;
 
 }
 
-@keyframes fadeLetter{
+.envelope-letter{
 
-    from{
-
-        opacity:0;
-        transform:
-        translateY(20px);
-
-    }
-
-    to{
-
-        opacity:1;
-        transform:
-        translateY(0);
-
-    }
+padding:25px;
 
 }
-/* =========================
-   FOG EFFECT
-========================= */
 
-.fog{
-    position:absolute;
-    inset:0;
-    z-index:3;
-    pointer-events:none;
-    opacity:.25;
-    background:
-    radial-gradient(circle at 20% 50%, white 0%, transparent 25%),
-    radial-gradient(circle at 70% 30%, white 0%, transparent 30%),
-    radial-gradient(circle at 50% 80%, white 0%, transparent 25%);
-    filter:blur(60px);
+}
+.hidden{
+opacity:0;
+transform:translateY(80px);
+transition:1s;
 }
 
-.fog1{ animation:fogMove1 25s linear infinite; }
-.fog2{ animation:fogMove2 30s linear infinite; }
-.fog3{ animation:fogMove3 35s linear infinite; }
-
-@keyframes fogMove1{
-    from{transform:translateX(-20%);}
-    to{transform:translateX(20%);}
+.show{
+opacity:1;
+transform:translateY(0);
 }
 
-@keyframes fogMove2{
-    from{transform:translateX(15%);}
-    to{transform:translateX(-15%);}
+.floating-heart{
+
+position:fixed;
+
+bottom:-50px;
+
+z-index:999;
+
+animation:
+floatHeart 8s linear forwards;
+
+pointer-events:none;
+
 }
 
-@keyframes fogMove3{
-    from{transform:translateY(-10%);}
-    to{transform:translateY(10%);}
+@keyframes floatHeart{
+
+0%{
+transform:
+translateY(0)
+rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:
+translateY(-120vh)
+rotate(360deg);
+opacity:0;
+}
+
+}
+
+.mouse-glow{
+
+position:fixed;
+
+width:220px;
+height:220px;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle,
+rgba(255,170,220,.18),
+transparent 70%
+);
+
+pointer-events:none;
+
+transform:
+translate(-50%,-50%);
+
+z-index:2;
+
+}
+/* ===================================
+MOBILE NAVIGATION
+=================================== */
+
+@media(max-width:768px){
+
+.nav-links{
+
+position:fixed;
+
+top:95px;
+right:-100%;
+
+width:280px;
+height:auto;
+
+padding:25px;
+
+display:flex;
+flex-direction:column;
+
+gap:20px;
+
+background:
+rgba(10,10,20,.95);
+
+backdrop-filter:blur(20px);
+
+border-radius:25px;
+
+border:1px solid
+rgba(255,255,255,.1);
+
+transition:.5s;
+
+box-shadow:
+0 20px 50px
+rgba(0,0,0,.5);
+
+z-index:9999;
+
+}
+
+.nav-links.active{
+
+right:20px;
+
+}
+
+.nav-links li{
+
+width:100%;
+
+}
+
+.nav-links a{
+
+display:block;
+
+padding:14px 18px;
+
+border-radius:15px;
+
+background:
+rgba(255,255,255,.05);
+
+transition:.4s;
+
+}
+
+.nav-links a:hover{
+
+background:
+linear-gradient(
+135deg,
+#ffd37a,
+#ff9fe2
+);
+
+color:#111;
+
+}
+
+.menu-btn{
+
+display:block;
+
+cursor:pointer;
+
+font-size:2rem;
+
+color:#ffd37a;
+
+transition:.4s;
+
+}
+
+.menu-btn:hover{
+
+transform:rotate(90deg);
+
+}
+
 }
