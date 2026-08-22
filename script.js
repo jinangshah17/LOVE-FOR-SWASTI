@@ -1,641 +1,307 @@
-/* ==================================================
-   SWASTI CASTLE WEBSITE
-   SCRIPT.JS
-================================================== */
+/* ==========================
+GLOBAL
+========================== */
 
-/* =========================
-   MUSIC AUTOPLAY
-========================= */
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+const music = document.getElementById("bgMusic");
 
-const bgMusic = document.getElementById("bgMusic");
+/* ==========================
+MOBILE MENU
+========================== */
 
-let musicStarted = false;
+if(menuBtn){
+
+menuBtn.addEventListener("click",()=>{
+
+navLinks.classList.toggle("active");
+
+});
+
+}
+
+/* ==========================
+SMOOTH SCROLL
+========================== */
+
+function scrollToSection(id){
+
+const section = document.getElementById(id);
+
+if(section){
+
+section.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+}
+
+/* ==========================
+ENVELOPE
+========================== */
+
+function toggleLetter(){
+
+const envelope =
+document.querySelector(".envelope");
+
+envelope.classList.toggle("open");
+
+}
+
+/* ==========================
+ROSE GIFTS
+========================== */
+
+function showGift(text){
+
+const popup =
+document.getElementById("giftPopup");
+
+popup.innerHTML = text;
+
+popup.classList.add("show");
+
+setTimeout(()=>{
+
+popup.classList.remove("show");
+
+},2500);
+
+}
+
+/* ==========================
+AUTOPLAY MUSIC
+========================== */
+
+document.addEventListener("click",()=>{
+
+if(music){
+
+music.play().catch(()=>{});
+
+}
+
+},{once:true});
+
+/* ==========================
+FLOATING HEARTS
+========================== */
+
+function createHeart(){
+
+const heart =
+document.createElement("div");
+
+heart.innerHTML = "❤️";
+
+heart.classList.add("floating-heart");
+
+heart.style.left =
+Math.random()*100+"vw";
+
+heart.style.fontSize =
+(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},8000);
+
+}
+
+setInterval(createHeart,1200);
+
+/* ==========================
+SCROLL REVEAL
+========================== */
+
+const observer =
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+},{
+threshold:.15
+});
+
+document.querySelectorAll(
+".preview-card,.queen-card,.reason-card,.dream-card,.rose,.love-note"
+).forEach(el=>{
+
+el.classList.add("hidden");
+observer.observe(el);
+
+});
+
+/* ==========================
+PARALLAX HERO
+========================== */
+
+window.addEventListener("scroll",()=>{
+
+const hero =
+document.querySelector(".hero");
+
+if(hero){
+
+hero.style.backgroundPositionY =
+window.scrollY * 0.4 + "px";
+
+}
+
+});
+
+/* ==========================
+MOUSE GLOW
+========================== */
+
+const glow =
+document.createElement("div");
+
+glow.className = "mouse-glow";
+
+document.body.appendChild(glow);
 
 document.addEventListener(
-    "click",
-    () => {
+"mousemove",
+(e)=>{
 
-        if (!musicStarted && bgMusic) {
+glow.style.left =
+e.clientX + "px";
 
-            bgMusic.play().catch(() => {});
+glow.style.top =
+e.clientY + "px";
 
-            musicStarted = true;
-
-        }
-
-    },
-    { once: true }
+}
 );
 
-/* =========================
-   ROOM NAVIGATION
-========================= */
+/* ==========================
+NAVBAR SCROLL EFFECT
+========================== */
 
-function nextRoom(currentId, nextId) {
+window.addEventListener("scroll",()=>{
 
-    const current =
-        document.getElementById(currentId);
+const nav =
+document.querySelector(".navbar");
 
-    const next =
-        document.getElementById(nextId);
+if(window.scrollY > 100){
 
-    if (!current || !next) return;
+nav.style.background =
+"rgba(0,0,0,.45)";
 
-    current.style.opacity = "0";
+nav.style.backdropFilter =
+"blur(20px)";
 
-    current.style.transform =
-        "scale(1.05)";
+}else{
 
-    setTimeout(() => {
+nav.style.background =
+"rgba(255,255,255,.05)";
 
-        current.classList.remove("active");
-
-        next.classList.add("active");
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    }, 600);
 }
 
-window.nextRoom = nextRoom;
+});
 
-/* =========================
-   1000 REASONS
-========================= */
+/* ==========================
+CARD TILT EFFECT
+========================== */
 
-const reasons = [
+document.querySelectorAll(
+".preview-card,.queen-card"
+).forEach(card=>{
 
-"Tari Smile 😊",
-"Tari Eyes ✨",
-"Tari Kindness ❤️",
-"Tari Hasi 😂",
-"Tari Care 🤍",
-"Tari Sweetness 🍫",
-"Tari Loyalty ❤️",
-"Tari Innocence 🌸",
-"Tari Personality 💖",
-"Tari Voice 🎶",
-"Tari Confidence ⭐",
-"Tari Happiness 😊",
-"Tari Cute Expressions 😍",
-"Tari Energy ✨",
-"Tari Nature 🌷",
-"Tari Presence ❤️",
-"The Way You Make Me Smile 💕",
-"The Way You Care ❤️",
-"The Way You Listen 🤍",
-"The Way You Exist 🌙"
+card.addEventListener(
+"mousemove",
+(e)=>{
 
-];
+const rect =
+card.getBoundingClientRect();
 
-let reasonIndex = 0;
+const x =
+e.clientX - rect.left;
 
-function nextReason() {
+const y =
+e.clientY - rect.top;
 
-    const text =
-        document.getElementById("reasonText");
+const rotateY =
+((x / rect.width)-0.5)*12;
 
-    const number =
-        document.getElementById("reasonNumber");
+const rotateX =
+((y / rect.height)-0.5)*-12;
 
-    if (!text || !number) return;
+card.style.transform =
+`perspective(1000px)
+rotateX(${rotateX}deg)
+rotateY(${rotateY}deg)
+translateY(-10px)`;
 
-    reasonIndex++;
+});
 
-    if (reasonIndex >= reasons.length) {
-        reasonIndex = 0;
-    }
+card.addEventListener(
+"mouseleave",
+()=>{
 
-    text.style.opacity = "0";
+card.style.transform =
+"perspective(1000px) rotateX(0) rotateY(0)";
 
-    setTimeout(() => {
+});
 
-        text.innerHTML =
-            reasons[reasonIndex];
+});
 
-        number.innerHTML =
-            `Reason #${reasonIndex + 1}`;
+/* ==========================
+LOADING ANIMATION
+========================== */
 
-        text.style.opacity = "1";
+window.addEventListener("load",()=>{
 
-    }, 300);
+document.body.classList.add("loaded");
+
+});
+
+/* ==========================
+TYPEWRITER HERO
+========================== */
+
+const heroText =
+document.querySelector(".hero-text");
+
+if(heroText){
+
+const original =
+heroText.innerHTML;
+
+heroText.innerHTML = "";
+
+let i = 0;
+
+function typing(){
+
+if(i < original.length){
+
+heroText.innerHTML +=
+original.charAt(i);
+
+i++;
+
+setTimeout(typing,25);
+
 }
 
-window.nextReason = nextReason;
-
-/* =========================
-   GIFT MODAL SYSTEM
-========================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        const roses =
-            document.querySelectorAll(".rose");
-
-        const modal =
-            document.getElementById("giftModal");
-
-        const giftText =
-            document.getElementById("giftText");
-
-        const closeBtn =
-            document.querySelector(".close-modal");
-
-        roses.forEach((rose) => {
-
-            rose.addEventListener(
-                "click",
-                () => {
-
-                    const gift =
-                        rose.getAttribute(
-                            "data-gift"
-                        );
-
-                    giftText.textContent =
-                        gift;
-
-                    modal.style.display =
-                        "flex";
-
-                }
-            );
-
-        });
-
-        if (closeBtn) {
-
-            closeBtn.addEventListener(
-                "click",
-                () => {
-
-                    modal.style.display =
-                        "none";
-
-                }
-            );
-
-        }
-
-        window.addEventListener(
-            "click",
-            (e) => {
-
-                if (e.target === modal) {
-
-                    modal.style.display =
-                        "none";
-
-                }
-
-            }
-        );
-
-    }
-);
-
-/* =========================
-   FLOATING HEARTS
-========================= */
-
-function createHeart() {
-
-    const heart =
-        document.createElement("div");
-
-    heart.innerHTML =
-        ["❤️","💖","💕","💗"]
-        [
-            Math.floor(
-                Math.random() * 4
-            )
-        ];
-
-    heart.style.position = "fixed";
-
-    heart.style.left =
-        Math.random() *
-        window.innerWidth + "px";
-
-    heart.style.bottom = "-50px";
-
-    heart.style.fontSize =
-        (20 + Math.random()*20)
-        + "px";
-
-    heart.style.pointerEvents =
-        "none";
-
-    heart.style.zIndex = "9999";
-
-    document.body.appendChild(
-        heart
-    );
-
-    let pos = -50;
-
-    const move = setInterval(
-        () => {
-
-            pos += 2;
-
-            heart.style.bottom =
-                pos + "px";
-
-            heart.style.opacity =
-                1 - pos /
-                window.innerHeight;
-
-            if (
-                pos >
-                window.innerHeight
-            ) {
-
-                clearInterval(move);
-
-                heart.remove();
-
-            }
-
-        },
-        20
-    );
 }
 
-setInterval(
-    createHeart,
-    1800
-);
-
-/* =========================
-   CURSOR SPARKLES
-========================= */
-
-document.addEventListener(
-    "mousemove",
-    (e) => {
-
-        if (Math.random() > 0.9) {
-
-            const spark =
-                document.createElement(
-                    "div"
-                );
-
-            spark.innerHTML = "✨";
-
-            spark.style.position =
-                "fixed";
-
-            spark.style.left =
-                e.clientX + "px";
-
-            spark.style.top =
-                e.clientY + "px";
-
-            spark.style.pointerEvents =
-                "none";
-
-            spark.style.zIndex =
-                "99999";
-
-            spark.style.transition =
-                "1s";
-
-            document.body.appendChild(
-                spark
-            );
-
-            setTimeout(() => {
-
-                spark.style.opacity =
-                    "0";
-
-                spark.style.transform =
-                    "translateY(-30px) scale(2)";
-
-            }, 20);
-
-            setTimeout(() => {
-
-                spark.remove();
-
-            }, 1000);
-
-        }
-
-    }
-);
-
-/* =========================
-   TWINKLING STARS
-========================= */
-
-function createStar() {
-
-    const star =
-        document.createElement("div");
-
-    star.innerHTML = "✨";
-
-    star.style.position =
-        "fixed";
-
-    star.style.left =
-        Math.random() *
-        window.innerWidth +
-        "px";
-
-    star.style.top =
-        Math.random() *
-        window.innerHeight +
-        "px";
-
-    star.style.opacity =
-        Math.random();
-
-    star.style.pointerEvents =
-        "none";
-
-    star.style.zIndex = "5";
-
-    document.body.appendChild(
-        star
-    );
-
-    setTimeout(() => {
-
-        star.remove();
-
-    }, 3000);
-}
-
-setInterval(
-    createStar,
-    700
-);
-
-/* =========================
-   HEART BURST
-========================= */
-
-function heartBurst() {
-
-    for (let i = 0; i < 80; i++) {
-
-        setTimeout(() => {
-
-            createHeart();
-
-        }, i * 40);
-
-    }
-}
-
-/* =========================
-   FOREVER BUTTON
-========================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        const foreverBtn =
-            document.getElementById(
-                "foreverBtn"
-            );
-
-        if (!foreverBtn) return;
-
-        foreverBtn.addEventListener(
-            "click",
-            () => {
-
-                heartBurst();
-
-                heartRain();
-
-                launchFireworks();
-
-                setTimeout(() => {
-
-                    alert(
-`❤️ SWASTI ❤️
-
-Out of all the people
-in all the worlds...
-
-I would still choose you.
-
-Forever.
-Always.
-Every Day.
-
-❤️`
-                    );
-
-                }, 1200);
-
-            }
-        );
-
-    }
-);
-
-/* =========================
-   SIMPLE FIREWORKS
-========================= */
-
-function launchFireworks() {
-
-    const canvas =
-        document.getElementById(
-            "fireworks"
-        );
-
-    if (!canvas) return;
-
-    const ctx =
-        canvas.getContext("2d");
-
-    canvas.width =
-        window.innerWidth;
-
-    canvas.height =
-        window.innerHeight;
-
-    let particles = [];
-
-    for (let i = 0; i < 120; i++) {
-
-        particles.push({
-
-            x:
-                canvas.width / 2,
-
-            y:
-                canvas.height / 2,
-
-            dx:
-                (Math.random()-0.5)
-                * 12,
-
-            dy:
-                (Math.random()-0.5)
-                * 12,
-
-            size:
-                Math.random()*4+1
-
-        });
-
-    }
-
-    let frame = 0;
-
-    function animate() {
-
-        frame++;
-
-        ctx.clearRect(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
-
-        particles.forEach(
-            p => {
-
-                p.x += p.dx;
-
-                p.y += p.dy;
-
-                ctx.beginPath();
-
-                ctx.arc(
-                    p.x,
-                    p.y,
-                    p.size,
-                    0,
-                    Math.PI*2
-                );
-
-                ctx.fillStyle =
-                    "white";
-
-                ctx.fill();
-
-            }
-        );
-
-        if (frame < 60) {
-
-            requestAnimationFrame(
-                animate
-            );
-
-        } else {
-
-            ctx.clearRect(
-                0,
-                0,
-                canvas.width,
-                canvas.height
-            );
-
-        }
-
-    }
-
-    animate();
-}
-document.addEventListener(
-    "DOMContentLoaded",
-    () => {
-
-        const cover =
-            document.querySelector(
-                ".envelope-cover"
-            );
-
-        const letter =
-            document.querySelector(
-                ".secret-letter"
-            );
-
-        if(cover && letter){
-
-            cover.addEventListener(
-                "click",
-                () => {
-
-                    cover.style.display =
-                        "none";
-
-                    letter.classList.add(
-                        "show"
-                    );
-
-                }
-            );
-
-        }
-
-    }
-);
-function heartRain(){
-
-    for(let i=0;i<150;i++){
-
-        setTimeout(()=>{
-
-            const heart =
-            document.createElement("div");
-
-            heart.innerHTML="❤️";
-
-            heart.style.position="fixed";
-
-            heart.style.left=
-            Math.random()*window.innerWidth+"px";
-
-            heart.style.top="-50px";
-
-            heart.style.fontSize=
-            (20+Math.random()*25)+"px";
-
-            heart.style.zIndex="99999";
-
-            heart.style.pointerEvents="none";
-
-            document.body.appendChild(heart);
-
-            let pos=-50;
-
-            const fall=setInterval(()=>{
-
-                pos+=5;
-
-                heart.style.top=pos+"px";
-
-                if(pos>window.innerHeight){
-
-                    clearInterval(fall);
-
-                    heart.remove();
-
-                }
-
-            },16);
-
-        },i*70);
-
-    }
+typing();
 
 }
