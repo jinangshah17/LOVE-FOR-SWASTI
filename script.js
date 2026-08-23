@@ -1,14 +1,46 @@
-/* ==========================
-GLOBAL
-========================== */
 
-const menuBtn = document.querySelector(".menu-btn");
-const navLinks = document.querySelector(".nav-links");
-const music = document.getElementById("bgMusic");
+/* ===================================
+ROOM NAVIGATION
+=================================== */
 
-/* ==========================
+const rooms =
+document.querySelectorAll(".room");
+
+function showRoom(roomId){
+
+rooms.forEach(room=>{
+
+room.classList.remove("active");
+
+});
+
+const targetRoom =
+document.getElementById(roomId);
+
+if(targetRoom){
+
+targetRoom.classList.add("active");
+
+}
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+closeMobileMenu();
+
+}
+
+/* ===================================
 MOBILE MENU
-========================== */
+=================================== */
+
+const menuBtn =
+document.querySelector(".menu-btn");
+
+const navLinks =
+document.querySelector(".nav-links");
 
 if(menuBtn){
 
@@ -20,47 +52,45 @@ navLinks.classList.toggle("active");
 
 }
 
-/* ==========================
-SMOOTH SCROLL
-========================== */
+function closeMobileMenu(){
 
-function scrollToSection(id){
+if(navLinks){
 
-const section = document.getElementById(id);
-
-if(section){
-
-section.scrollIntoView({
-behavior:"smooth"
-});
+navLinks.classList.remove("active");
 
 }
 
 }
 
-/* ==========================
+/* ===================================
 ENVELOPE
-========================== */
+=================================== */
 
-function toggleLetter(){
+function toggleEnvelope(){
 
 const envelope =
 document.querySelector(".envelope");
+
+if(envelope){
 
 envelope.classList.toggle("open");
 
 }
 
-/* ==========================
-ROSE GIFTS
-========================== */
+}
 
-function showGift(text){
+/* ===================================
+ROSE GIFTS
+=================================== */
+
+function showGift(message){
 
 const popup =
 document.getElementById("giftPopup");
 
-popup.innerHTML = text;
+if(!popup) return;
+
+popup.innerHTML = message;
 
 popup.classList.add("show");
 
@@ -72,38 +102,24 @@ popup.classList.remove("show");
 
 }
 
-/* ==========================
-AUTOPLAY MUSIC
-========================== */
-
-document.addEventListener("click",()=>{
-
-if(music){
-
-music.play().catch(()=>{});
-
-}
-
-},{once:true});
-
-/* ==========================
+/* ===================================
 FLOATING HEARTS
-========================== */
+=================================== */
 
 function createHeart(){
 
 const heart =
 document.createElement("div");
 
-heart.innerHTML = "❤️";
-
 heart.classList.add("floating-heart");
 
+heart.innerHTML = "❤️";
+
 heart.style.left =
-Math.random()*100+"vw";
+Math.random() * 100 + "%";
 
 heart.style.fontSize =
-(20+Math.random()*25)+"px";
+(Math.random()*20+15)+"px";
 
 document.body.appendChild(heart);
 
@@ -115,193 +131,246 @@ heart.remove();
 
 }
 
-setInterval(createHeart,1200);
+setInterval(createHeart,2500);
 
-/* ==========================
-SCROLL REVEAL
-========================== */
+/* ===================================
+PARTICLES
+=================================== */
 
-const observer =
-new IntersectionObserver(entries=>{
+const particleContainer =
+document.getElementById("particles");
 
-entries.forEach(entry=>{
+function createParticle(){
 
-if(entry.isIntersecting){
+if(!particleContainer) return;
 
-entry.target.classList.add("show");
+const particle =
+document.createElement("span");
 
-}
+particle.style.position = "absolute";
 
-});
+particle.style.left =
+Math.random()*100+"%";
 
-},{
-threshold:.15
-});
+particle.style.top =
+Math.random()*100+"%";
 
-document.querySelectorAll(
-".preview-card,.queen-card,.reason-card,.dream-card,.rose,.love-note"
-).forEach(el=>{
+particle.style.width = "3px";
+particle.style.height = "3px";
 
-el.classList.add("hidden");
-observer.observe(el);
+particle.style.borderRadius = "50%";
 
-});
+particle.style.background =
+"rgba(255,255,255,.8)";
 
-/* ==========================
-PARALLAX HERO
-========================== */
+particle.style.boxShadow =
+"0 0 10px white";
 
-window.addEventListener("scroll",()=>{
+particle.style.opacity =
+Math.random();
 
-const hero =
-document.querySelector(".hero");
-
-if(hero){
-
-hero.style.backgroundPositionY =
-window.scrollY * 0.4 + "px";
-
-}
-
-});
-
-/* ==========================
-MOUSE GLOW
-========================== */
-
-const glow =
-document.createElement("div");
-
-glow.className = "mouse-glow";
-
-document.body.appendChild(glow);
-
-document.addEventListener(
-"mousemove",
-(e)=>{
-
-glow.style.left =
-e.clientX + "px";
-
-glow.style.top =
-e.clientY + "px";
-
-}
+particleContainer.appendChild(
+particle
 );
 
-/* ==========================
-NAVBAR SCROLL EFFECT
-========================== */
+setTimeout(()=>{
 
-window.addEventListener("scroll",()=>{
+particle.remove();
 
-const nav =
-document.querySelector(".navbar");
-
-if(window.scrollY > 100){
-
-nav.style.background =
-"rgba(0,0,0,.45)";
-
-nav.style.backdropFilter =
-"blur(20px)";
-
-}else{
-
-nav.style.background =
-"rgba(255,255,255,.05)";
+},5000);
 
 }
 
+for(let i=0;i<120;i++){
+
+createParticle();
+
+}
+
+setInterval(createParticle,200);
+
+/* ===================================
+MUSIC
+=================================== */
+
+const bgMusic =
+document.getElementById("bgMusic");
+
+function startMusic(){
+
+if(!bgMusic) return;
+
+bgMusic.volume = 0.5;
+
+bgMusic.play()
+.catch(()=>{
+
+console.log(
+"Autoplay blocked by browser"
+);
+
 });
 
-/* ==========================
-CARD TILT EFFECT
-========================== */
+}
 
-document.querySelectorAll(
-".preview-card,.queen-card"
-).forEach(card=>{
+window.addEventListener(
+"load",
+startMusic
+);
 
-card.addEventListener(
-"mousemove",
+document.addEventListener(
+"click",
+startMusic,
+{ once:true }
+);
+
+/* ===================================
+KEYBOARD SHORTCUTS
+=================================== */
+
+document.addEventListener(
+"keydown",
 (e)=>{
 
-const rect =
-card.getBoundingClientRect();
+if(e.key==="1"){
 
-const x =
-e.clientX - rect.left;
+showRoom("castleRoom");
 
-const y =
-e.clientY - rect.top;
+}
 
-const rotateY =
-((x / rect.width)-0.5)*12;
+if(e.key==="2"){
 
-const rotateX =
-((y / rect.height)-0.5)*-12;
+showRoom("queenRoom");
 
-card.style.transform =
-`perspective(1000px)
-rotateX(${rotateX}deg)
-rotateY(${rotateY}deg)
-translateY(-10px)`;
+}
+
+if(e.key==="3"){
+
+showRoom("reasonsRoom");
+
+}
+
+if(e.key==="4"){
+
+showRoom("lettersRoom");
+
+}
+
+if(e.key==="5"){
+
+showRoom("gardenRoom");
+
+}
+
+if(e.key==="6"){
+
+showRoom("dreamRoom");
+
+}
+
+if(e.key==="7"){
+
+showRoom("towerRoom");
+
+}
 
 });
 
-card.addEventListener(
-"mouseleave",
+/* ===================================
+ROOM TRANSITION EFFECT
+=================================== */
+
+rooms.forEach(room=>{
+
+room.addEventListener(
+"transitionend",
 ()=>{
 
-card.style.transform =
-"perspective(1000px) rotateX(0) rotateY(0)";
+window.scrollTo(
+0,
+0
+);
 
 });
 
 });
 
-/* ==========================
-LOADING ANIMATION
-========================== */
+/* ===================================
+WELCOME MESSAGE
+=================================== */
 
-window.addEventListener("load",()=>{
+window.addEventListener(
+"load",
+()=>{
 
-document.body.classList.add("loaded");
+console.log(
+"Welcome To Swasti's Castle ❤️"
+);
 
 });
 
-/* ==========================
-TYPEWRITER HERO
-========================== */
+/* ===================================
+PRELOAD IMAGES
+=================================== */
 
-const heroText =
-document.querySelector(".hero-text");
+const images = [
 
-if(heroText){
+"assets/castle-bg.jpg",
+"assets/queen-room.jpg",
+"assets/library-room.jpg",
+"assets/letters-room.jpg",
+"assets/rose-garden.jpg",
+"assets/dream-room.jpg",
+"assets/tower-room.jpg",
 
-const original =
-heroText.innerHTML;
+"assets/swasti1.jpg",
+"assets/swasti2.jpg",
+"assets/swasti3.jpg",
+"assets/swasti4.jpg",
+"assets/swasti5.jpg",
+"assets/swasti6.jpg"
 
-heroText.innerHTML = "";
+];
 
-let i = 0;
+images.forEach(src=>{
 
-function typing(){
+const img = new Image();
 
-if(i < original.length){
+img.src = src;
 
-heroText.innerHTML +=
-original.charAt(i);
+});
 
-i++;
+/* ===================================
+NAV LINK ACTIVE STATE
+=================================== */
 
-setTimeout(typing,25);
+const navItems =
+document.querySelectorAll(
+".nav-links a"
+);
 
-}
+navItems.forEach(link=>{
 
-}
+link.addEventListener(
+"click",
+()=>{
 
-typing();
+navItems.forEach(item=>{
 
-}
+item.classList.remove(
+"active-link"
+);
+
+});
+
+link.classList.add(
+"active-link"
+);
+
+});
+
+});
+
+/* ===================================
+END
+=================================== */
