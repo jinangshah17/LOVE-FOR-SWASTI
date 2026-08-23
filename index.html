@@ -1,158 +1,186 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>For My Queen Swasti ❤️</title>
+<title>Our Royal Castle ❤️</title>
 
-<link rel="stylesheet"
-href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="preconnect"
-href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<link rel="preconnect"
-href="https://fonts.gstatic.com"
-crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&display=swap"
-rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 
 </head>
 
 <body>
 
-<audio id="bgMusic" autoplay loop>
-<source src="assets/song.mp3"
-type="audio/mpeg">
+<!-- ==========================
+BACKGROUND MUSIC
+========================== -->
+
+<audio id="bgMusic" loop>
+<source src="assets/song.mp3" type="audio/mpeg">
 </audio>
 
-<!-- PARTICLES -->
+<!-- ==========================
+PARTICLES
+========================== -->
 
 <div id="particles"></div>
 
-<!-- =======================
+<!-- ==========================
 NAVBAR
-======================= -->
+========================== -->
 
 <nav class="navbar">
 
 <div class="logo">
 
-<div class="logo-top">
-👑 For My Queen
-</div>
+<span class="logo-top">
+OUR FOREVER STORY
+</span>
 
-<div class="logo-name">
-Swasti
-</div>
+<h1 class="logo-name">
+Swasti ❤️
+</h1>
 
 </div>
 
 <ul class="nav-links">
 
 <li>
-<a href="#home">♥ Home</a>
-</li>
-
-<li>
-<a href="#queenRoom">
-👑 Queen's Room
+<a href="#"
+onclick="showRoom('castleRoom')">
+Home
 </a>
 </li>
 
 <li>
-<a href="#reasons">
-📖 Reasons
+<a href="#"
+onclick="showRoom('queenRoom')">
+Queen
 </a>
 </li>
 
 <li>
-<a href="#letters">
-💌 Letters
+<a href="#"
+onclick="showRoom('reasonsRoom')">
+Reasons
 </a>
 </li>
 
 <li>
-<a href="#garden">
-🌹 Rose Garden
+<a href="#"
+onclick="showRoom('lettersRoom')">
+Letters
 </a>
 </li>
 
 <li>
-<a href="#tower">
-🏰 Forever
+<a href="#"
+onclick="showRoom('gardenRoom')">
+Garden
+</a>
+</li>
+
+<li>
+<a href="#"
+onclick="showRoom('dreamRoom')">
+Dream
+</a>
+</li>
+
+<li>
+<a href="#"
+onclick="showRoom('towerRoom')">
+Tower
 </a>
 </li>
 
 </ul>
 
 <div class="menu-btn">
-
 ☰
-
 </div>
 
 </nav>
 
-<!-- =======================
-HERO SECTION
-======================= -->
+<!-- ==========================
+ROOM 1
+CASTLE ENTRANCE
+========================== -->
 
 <section
-class="hero"
-id="home">
+id="castleRoom"
+class="room active">
 
-<div class="hero-overlay"></div>
+<div class="room-bg castle-bg"></div>
+
+<div class="room-overlay"></div>
 
 <div class="fog fog1"></div>
 <div class="fog fog2"></div>
 <div class="fog fog3"></div>
 
-<div class="hero-content">
+<div class="room-content hero-content">
 
-<p class="welcome">
-
-Welcome To
-
+<p class="welcome-text">
+WELCOME TO OUR FAIRYTALE
 </p>
 
-<h1>
+<h1 class="hero-title">
 
-Queen
+The Royal Castle
+
 <span>
-
-Swasti's
-
+Of Swasti
 </span>
-
-Castle
 
 </h1>
 
 <div class="heart-divider">
-
 ❤️
-
 </div>
 
-<p class="hero-text">
+<p class="hero-description">
 
-Every corner of this castle
-holds a piece of my love
-for you.
+Once upon a time,
+
+a girl entered someone's life
+and unknowingly became
+his favorite chapter.
+
+<br><br>
+
+This castle was built
+with memories,
+dreams,
+letters,
+smiles,
+and countless moments.
+
+<br><br>
+
+Every room inside this castle
+holds something special.
+
+Something beautiful.
+
+Something that belongs
+only to you.
 
 </p>
 
 <button
-class="hero-btn"
-onclick="scrollToSection('queenRoom')">
+class="royal-btn"
+onclick="showRoom('queenRoom')">
 
-Enter The Castle
+Enter The Castle 👑
 
 </button>
 
@@ -160,188 +188,56 @@ Enter The Castle
 
 </section>
 
-<!-- =======================
-ROOM PREVIEW
-======================= -->
-
-<section class="preview">
-
-<h2>
-
-✦ 6 ROOMS OF LOVE ✦
-
-</h2>
-
-<div class="preview-grid">
-
-<div class="preview-card">
-
-<img
-src="assets/castle-bg.png">
-
-<div class="preview-number">
-1
-</div>
-
-<h3>
-Entrance
-</h3>
-
-<p>
-Moonlight Castle
-</p>
-
-</div>
-
-<div class="preview-card">
-
-<img
-src="assets/queen-room.jpg">
-
-<div class="preview-number">
-2
-</div>
-
-<h3>
-Queen Room
-</h3>
-
-<p>
-Royal Chamber
-</p>
-
-</div>
-
-<div class="preview-card">
-
-<img
-src="assets/library-room.jpg">
-
-<div class="preview-number">
-3
-</div>
-
-<h3>
-Reasons Hall
-</h3>
-
-<p>
-1000 Reasons
-</p>
-
-</div>
-
-<div class="preview-card">
-
-<img
-src="assets/letters-room.jpg">
-
-<div class="preview-number">
-4
-</div>
-
-<h3>
-Letters
-</h3>
-
-<p>
-Secret Messages
-</p>
-
-</div>
-
-<div class="preview-card">
-
-<img
-src="assets/rose-garden.jpg">
-
-<div class="preview-number">
-5
-</div>
-
-<h3>
-Rose Garden
-</h3>
-
-<p>
-Gifts Of Love
-</p>
-
-</div>
-
-<div class="preview-card">
-
-<img
-src="assets/tower-room.jpg">
-
-<div class="preview-number">
-6
-</div>
-
-<h3>
-Forever Tower
-</h3>
-
-<p>
-Our Forever
-</p>
-
-</div>
-
-</div>
-
-</section>
-<!-- =======================
-QUEEN ROOM
-======================= -->
+<!-- ==========================
+ROOM 2
+QUEEN GALLERY
+========================== -->
 
 <section
 id="queenRoom"
-class="room-section">
+class="room">
 
-<div class="room-bg"></div>
+<div class="room-bg queen-bg"></div>
 
 <div class="room-overlay"></div>
 
-<div class="container">
+<div class="room-content">
 
 <p class="section-tag">
-
 👑 ROYAL GALLERY
-
 </p>
 
 <h2 class="section-title">
 
-The Queen Of This Castle
+The Queen
 
 <span>
-
-SWASTI ❤️
-
+Of This Castle
 </span>
 
 </h2>
 
-<p class="section-subtitle">
+<p class="section-description">
 
-Every kingdom has a queen.
+Every beautiful thing
+inside this castle
+exists because of one person.
 
-Every story has a heroine.
+And her name is...
 
-Every heartbeat of mine
-
-has only one name...
-
-Swasti.
+<strong>
+SWASTI ❤️
+</strong>
 
 </p>
 
-<div class="queen-gallery">
+<div class="gallery-grid">
 
-<div class="queen-card">
+<!-- PHOTO 1 -->
 
-<div class="queen-frame">
+<div class="photo-card">
+
+<div class="photo-frame">
 
 <img
 src="assets/swasti1.jpg"
@@ -350,23 +246,17 @@ alt="Swasti">
 </div>
 
 <h3>
-
-Her Beautiful Smile
-
+The Smile
+That Brightens Everything
 </h3>
-
-<p>
-
-A smile capable of fixing
-even the worst day.
-
-</p>
 
 </div>
 
-<div class="queen-card">
+<!-- PHOTO 2 -->
 
-<div class="queen-frame">
+<div class="photo-card">
+
+<div class="photo-frame">
 
 <img
 src="assets/swasti2.jpg"
@@ -375,23 +265,17 @@ alt="Swasti">
 </div>
 
 <h3>
-
-My Favorite Eyes
-
+The Eyes
+I Could Look At Forever
 </h3>
-
-<p>
-
-The eyes I could stare at
-for hours.
-
-</p>
 
 </div>
 
-<div class="queen-card">
+<!-- PHOTO 3 -->
 
-<div class="queen-frame">
+<div class="photo-card">
+
+<div class="photo-frame">
 
 <img
 src="assets/swasti3.jpg"
@@ -400,23 +284,17 @@ alt="Swasti">
 </div>
 
 <h3>
-
-My Safe Place
-
+The Person
+Who Makes Life Better
 </h3>
-
-<p>
-
-No matter what happens,
-you always feel like home.
-
-</p>
 
 </div>
 
-<div class="queen-card">
+<!-- PHOTO 4 -->
 
-<div class="queen-frame">
+<div class="photo-card">
+
+<div class="photo-frame">
 
 <img
 src="assets/swasti4.jpg"
@@ -425,23 +303,17 @@ alt="Swasti">
 </div>
 
 <h3>
-
-Pure Magic
-
+The Reason
+Behind So Many Smiles
 </h3>
-
-<p>
-
-Every picture feels like
-a beautiful memory.
-
-</p>
 
 </div>
 
-<div class="queen-card">
+<!-- PHOTO 5 -->
 
-<div class="queen-frame">
+<div class="photo-card">
+
+<div class="photo-frame">
 
 <img
 src="assets/swasti5.jpg"
@@ -450,23 +322,17 @@ alt="Swasti">
 </div>
 
 <h3>
-
-The Happiness
-
+My Favorite
+Human Being
 </h3>
-
-<p>
-
-The reason behind so many
-smiles of mine.
-
-</p>
 
 </div>
 
-<div class="queen-card">
+<!-- PHOTO 6 -->
 
-<div class="queen-frame">
+<div class="photo-card">
+
+<div class="photo-frame">
 
 <img
 src="assets/swasti6.jpg"
@@ -475,61 +341,72 @@ alt="Swasti">
 </div>
 
 <h3>
-
-Forever Queen
-
+The Queen
+Of My Heart
 </h3>
 
-<p>
-
-The queen of this castle
-and my heart.
-
-</p>
+</div>
 
 </div>
+
+<div class="room-buttons">
+
+<button
+class="royal-btn"
+onclick="showRoom('reasonsRoom')">
+
+Enter Hall Of Reasons ❤️
+
+</button>
 
 </div>
 
 </div>
 
 </section>
-
-<!-- =======================
-1000 REASONS HALL
-======================= -->
+```
+```html
+<!-- ==========================
+ROOM 3
+HALL OF REASONS
+========================== -->
 
 <section
-id="reasons"
-class="room-section reasons-room">
+id="reasonsRoom"
+class="room">
+
+<div class="room-bg library-bg"></div>
 
 <div class="room-overlay"></div>
 
-<div class="container">
+<div class="room-content">
 
 <p class="section-tag">
-
 📖 HALL OF REASONS
-
 </p>
 
 <h2 class="section-title">
 
-1000 Reasons
+A Few Reasons
 
-Why I Love You ❤️
+<span>
+Why I Love You
+</span>
 
 </h2>
 
-<p class="section-subtitle">
+<p class="section-description">
 
-Not because I have to.
+Not 10.
 
-Not because I should.
+Not 100.
 
-But because every day
+Not even 1000.
 
-you give me one more reason.
+The truth is...
+
+I probably need a lifetime
+to count all the reasons.
 
 </p>
 
@@ -540,169 +417,151 @@ you give me one more reason.
 </div>
 
 <div class="reason-card">
-❤️ Your Cute Face
+🌸 Your Kind Heart
 </div>
 
 <div class="reason-card">
-❤️ Your Caring Nature
+✨ Your Caring Nature
 </div>
 
 <div class="reason-card">
-❤️ The Way You Talk
+🥹 The Way You Understand Me
 </div>
 
 <div class="reason-card">
-❤️ The Way You Laugh
+🌙 Our Late Night Talks
 </div>
 
 <div class="reason-card">
-❤️ Your Eyes
+🎀 Your Cute Reactions
 </div>
 
 <div class="reason-card">
-❤️ Your Voice
+💌 Your Messages
 </div>
 
 <div class="reason-card">
-❤️ Your Innocence
+🌹 Your Presence
 </div>
 
 <div class="reason-card">
-❤️ The Way You Understand Me
+🤍 Your Loyalty
 </div>
 
 <div class="reason-card">
-❤️ You Make My Day Better
+🌈 Your Positivity
 </div>
 
 <div class="reason-card">
-❤️ You Make Me Smile
+🎵 Your Voice
 </div>
 
 <div class="reason-card">
-❤️ You Believe In Me
-</div>
-
-<div class="reason-card">
-❤️ You Are My Comfort
-</div>
-
-<div class="reason-card">
-❤️ You Feel Like Home
-</div>
-
-<div class="reason-card">
-❤️ You Are Beautiful
-</div>
-
-<div class="reason-card">
-❤️ You Are Kind
-</div>
-
-<div class="reason-card">
-❤️ You Are My Favorite Person
-</div>
-
-<div class="reason-card">
-❤️ You Make Life Special
-</div>
-
-<div class="reason-card">
-❤️ Because You're Swasti
-</div>
-
-<div class="reason-card">
-❤️ Because My Heart Chose You
+👑 Because You're You
 </div>
 
 </div>
 
-<div class="love-note">
+<div class="love-scroll">
 
 <h3>
-
-A Small Truth ❤️
-
+A Little Truth ❤️
 </h3>
 
 <p>
 
-Out of billions of people,
+Tari sathe vaat karu ne,
+toh divas instantly better thai jai.
 
-my heart somehow found you.
+Tane joi ne smile aavi jai.
 
-And now every little thing
+Taro message aave toh mood improve thai jai.
 
-reminds me of you.
+Ane taru naam pan screen par dekhay ne,
+toh pan khushi thai jai.
 
-Your smile.
+Maybe that's what love feels like.
 
-Your messages.
+Maybe that's what you are to me.
 
-Your voice.
-
-Even the smallest moments
-
-feel special because they
-
-contain a piece of you.
+The most beautiful part
+of my everyday life.
 
 </p>
+
+</div>
+
+<div class="room-buttons">
+
+<button
+class="royal-btn"
+onclick="showRoom('lettersRoom')">
+
+Open Secret Letters 💌
+
+</button>
 
 </div>
 
 </div>
 
 </section>
-<!-- =======================
+
+<!-- ==========================
+ROOM 4
 SECRET LETTER ROOM
-======================= -->
+========================== -->
 
 <section
-id="letters"
-class="room-section letters-room">
+id="lettersRoom"
+class="room">
+
+<div class="room-bg letters-bg"></div>
 
 <div class="room-overlay"></div>
 
-<div class="container">
+<div class="room-content">
 
 <p class="section-tag">
-
-💌 SECRET LETTER ROOM
-
+💌 SECRET LETTERS
 </p>
 
 <h2 class="section-title">
 
-Letters From My Heart
+Letters
 
-❤️
+<span>
+From My Heart
+</span>
 
 </h2>
 
-<p class="section-subtitle">
+<p class="section-description">
 
-Some feelings are difficult
-to say aloud.
+Some words are difficult to say.
 
-That's why this room exists.
+So I kept them safely
+inside an envelope.
+
+Tap the envelope
+to reveal the secret.
 
 </p>
 
-<div class="envelope-wrapper">
+<!-- SECRET ENVELOPE -->
 
 <div
 class="envelope"
-onclick="toggleLetter()">
+onclick="toggleEnvelope()">
 
 <div class="envelope-front">
 
-💌
+<div class="seal">
+❤️
+</div>
 
 <h3>
-
 Tap To Open
-
 </h3>
 
 </div>
@@ -710,9 +569,7 @@ Tap To Open
 <div class="envelope-letter">
 
 <h2>
-
 Happy Girlfriend Day ❤️
-
 </h2>
 
 <p>
@@ -723,56 +580,53 @@ My Dear,
 
 Mane khabar nathi ke aa letter
 ketlo perfect che,
-
 pan aa hu dil thi lakhi rahyo chu.
-
-<br><br>
 
 Tu mara life ma aavi pachi
 badhu change thai gayu che.
 
-Jyaare tari sathe vaat karu chu
+Jare tari sathe vaat karu chu
 tyare maro mood automatically
 better thai jai che.
 
-<br><br>
-
 Tari smile,
-
-tari care,
-
-ane tari sathe spend karelu
-time mara mate khub special che.
+tari care
+ane tari sathe spend karelu time
+mara mate khub special che.
 
 <br><br>
 
 Aapde haju nana che,
-
 etle future ma su thase
 e koi nathi jantu.
 
-Pan atyare etlu keto chu
-ke tu mara mate boh important che.
+Pan atyare etlu keto chu,
+
+ke tu mara mate
+bahu important che.
 
 <br><br>
 
-Mei tane boh pyaar karu chu
+Mei tane bahu pyaar karu chu
 ane hamesha tari happiness
 jova mangu chu.
 
-<br><br>
-
 Tyare pan tu aa letter vachshe,
+tyare bas etli yaad rakhje,
 
-tyare bas etli yaad rakhje
 ke koi evo che
-
-jene tane genuinely pyaar kare che.
+jene tane genuinely pyaar kare che
+ane tane hamesha khush rakhva mange che.
 
 <br><br>
 
 Thank You
 mara life no part banva mate.
+
+<br><br>
+
+Happy Girlfriend Day
+once again.
 
 <br><br>
 
@@ -783,106 +637,157 @@ Meri Jaan ❤️
 
 Always Yours,
 
-<br>
+<br><br>
 
+<b>
 Jinang ❤️
+</b>
 
 </p>
 
 </div>
 
 </div>
+
+<!-- SECOND LETTER -->
+
+<div class="letter-card">
+
+<h3>
+🌙 One More Thing...
+</h3>
+
+<p>
+
+If someday you ever feel sad,
+
+remember that somewhere,
+someone's favorite notification
+is still your message.
+
+Someone's favorite smile
+is still yours.
+
+Someone's favorite person
+is still you.
+
+And that someone
+will always be me.
+
+❤️
+
+</p>
+
+</div>
+
+<div class="room-buttons">
+
+<button
+class="royal-btn"
+onclick="showRoom('gardenRoom')">
+
+Visit The Rose Garden 🌹
+
+</button>
 
 </div>
 
 </div>
 
 </section>
-
-<!-- =======================
+```
+```html
+<!-- ==========================
+ROOM 5
 ROSE GARDEN
-======================= -->
+========================== -->
 
 <section
-id="garden"
-class="room-section garden-room">
+id="gardenRoom"
+class="room">
+
+<div class="room-bg garden-bg"></div>
 
 <div class="room-overlay"></div>
 
-<div class="container">
+<div class="room-content">
 
 <p class="section-tag">
-
-🌹 ENCHANTED ROSE GARDEN
-
+🌹 ENCHANTED GARDEN
 </p>
 
 <h2 class="section-title">
 
-Every Rose Hides A Gift
+The Rose Garden
 
-❤️
+<span>
+Of Little Surprises
+</span>
 
 </h2>
 
-<p class="section-subtitle">
+<p class="section-description">
 
-Touch the roses
-and discover surprises.
+Every rose hides a gift.
+
+Tap them and discover
+the surprises waiting for you.
 
 </p>
 
 <div class="rose-grid">
 
-<div class="rose"
-onclick="showGift('A Million Hugs ❤️')">
-
+<div
+class="rose-card"
+onclick="showGift('🌹 A Forever Hug')">
 🌹
-
-</div>
-
-<div class="rose"
-onclick="showGift('Unlimited Forehead Kisses 😘')">
-
-🌹
-
-</div>
-
-<div class="rose"
-onclick="showGift('One Forever Promise ❤️')">
-
-🌹
-
-</div>
-
-<div class="rose"
-onclick="showGift('1000 Reasons Why I Love You ❤️')">
-
-🌹
-
-</div>
-
-<div class="rose"
-onclick="showGift('A Lifetime Of Love ❤️')">
-
-🌹
-
-</div>
-
-<div class="rose"
-onclick="showGift('You Are My Favorite Person ❤️')">
-
-🌹
-
-</div>
-
 </div>
 
 <div
-id="giftPopup"
-class="gift-popup">
+class="rose-card"
+onclick="showGift('❤️ Unlimited Love')">
+🌹
+</div>
 
-❤️
+<div
+class="rose-card"
+onclick="showGift('🎀 One Cute Date')">
+🌹
+</div>
+
+<div
+class="rose-card"
+onclick="showGift('🍫 Infinite Chocolates')">
+🌹
+</div>
+
+<div
+class="rose-card"
+onclick="showGift('🌙 A Night Full Of Talks')">
+🌹
+</div>
+
+<div
+class="rose-card"
+onclick="showGift('👑 Queen Of My Heart')">
+🌹
+</div>
+
+</div>
+
+<div id="giftPopup" class="gift-popup">
+Gift
+</div>
+
+<div class="room-buttons">
+
+<button
+class="royal-btn"
+onclick="showRoom('dreamRoom')">
+
+Enter Dream Room ✨
+
+</button>
 
 </div>
 
@@ -890,201 +795,276 @@ class="gift-popup">
 
 </section>
 
-<!-- =======================
+<!-- ==========================
+ROOM 6
 DREAM ROOM
-======================= -->
+========================== -->
 
 <section
 id="dreamRoom"
-class="room-section dream-room">
+class="room">
+
+<div class="room-bg dream-bg"></div>
 
 <div class="room-overlay"></div>
 
-<div class="container">
+<div class="room-content">
 
 <p class="section-tag">
-
 ✨ DREAM ROOM
-
 </p>
 
 <h2 class="section-title">
 
-Dreams I Want To Live
+Dreams
 
-With You ❤️
+<span>
+We Haven't Lived Yet
+</span>
 
 </h2>
+
+<p class="section-description">
+
+Maybe these are just dreams today.
+
+But every beautiful future
+starts as a dream.
+
+</p>
 
 <div class="dream-grid">
 
 <div class="dream-card">
 
-🌍
-
-<h3>
-
-Travel Together
-
-</h3>
-
-<p>
-
-Visit beautiful places
-and create memories.
-
-</p>
-
-</div>
-
-<div class="dream-card">
-
-🌙
-
-<h3>
-
-Late Night Talks
-
-</h3>
-
-<p>
-
-Talking till sunrise
-about everything.
-
-</p>
-
-</div>
-
-<div class="dream-card">
-
-☕
-
-<h3>
-
-Coffee Dates
-
-</h3>
-
-<p>
-
-Simple moments
-with you.
-
-</p>
-
-</div>
-
-<div class="dream-card">
-
+<div class="dream-icon">
 🏰
+</div>
 
 <h3>
+A Beautiful Home
+</h3>
 
-Build Our Story
+<p>
+A place filled with laughter,
+peace and happiness.
+</p>
 
+</div>
+
+<div class="dream-card">
+
+<div class="dream-icon">
+✈️
+</div>
+
+<h3>
+Travel Together
+</h3>
+
+<p>
+Exploring new places,
+creating unforgettable memories.
+</p>
+
+</div>
+
+<div class="dream-card">
+
+<div class="dream-icon">
+🌙
+</div>
+
+<h3>
+Endless Conversations
+</h3>
+
+<p>
+Talking for hours
+without getting bored.
+</p>
+
+</div>
+
+<div class="dream-card">
+
+<div class="dream-icon">
+❤️
+</div>
+
+<h3>
+Growing Together
+</h3>
+
+<p>
+Supporting each other
+through every chapter of life.
+</p>
+
+</div>
+
+</div>
+
+<div class="dream-message">
+
+<h3>
+One Day...
 </h3>
 
 <p>
 
-One memory at a time.
+Maybe life will take us
+through different roads.
 
-</p>
+Maybe things won't always be easy.
 
-</div>
+But if destiny is kind,
 
-</div>
+I hope there will always be
+a place where our memories stay.
 
-</div>
-
-</section>
-
-<!-- =======================
-FOREVER TOWER
-======================= -->
-
-<section
-id="tower"
-class="room-section tower-room">
-
-<div class="room-overlay"></div>
-
-<div class="container final-content">
-
-<p class="section-tag">
-
-🏰 FOREVER TOWER
-
-</p>
-
-<h2 class="final-title">
-
-My Favorite Place
-
-Will Always Be
-
-Next To You ❤️
-
-</h2>
-
-<p class="final-text">
-
-If someday you ask me
-
-what my favorite memory is,
-
-I don't think I'll be able
-to choose.
-
-Because every memory
-with you becomes special.
-
-<br><br>
-
-Maybe that's what love is.
-
-Finding one person
-
-who turns ordinary days
-
-into beautiful stories.
-
-</p>
-
-<div class="final-heart">
+A place where your smile
+still feels like home.
 
 ❤️
 
+</p>
+
 </div>
 
-<h3 class="signature">
+<div class="room-buttons">
 
-Forever Yours,
+<button
+class="royal-btn"
+onclick="showRoom('towerRoom')">
 
-Jinang ❤️
+Climb The Forever Tower 🏰
 
-</h3>
+</button>
+
+</div>
 
 </div>
 
 </section>
 
-<!-- =======================
-FOOTER
-======================= -->
+<!-- ==========================
+ROOM 7
+FOREVER TOWER
+========================== -->
 
-<footer class="footer">
+<section
+id="towerRoom"
+class="room">
 
-<h2>
+<div class="room-bg tower-bg"></div>
 
-Made With Endless Love ❤️
+<div class="room-overlay"></div>
+
+<div class="room-content tower-content">
+
+<p class="section-tag">
+🏰 FOREVER TOWER
+</p>
+
+<h2 class="section-title">
+
+The End
+
+<span>
+Of This Castle Tour
+</span>
 
 </h2>
 
+<div class="final-heart">
+❤️
+</div>
+
+<p class="final-message">
+
+Thank you for walking through
+every room of this castle.
+
+Every photo.
+
+Every memory.
+
+Every reason.
+
+Every letter.
+
+Every rose.
+
+Every dream.
+
+<br><br>
+
+This castle was created
+for one person only.
+
+And that person is...
+
+<br><br>
+
+<strong>
+SWASTI ❤️
+</strong>
+
+<br><br>
+
+No matter what happens,
+
+these memories
+will always remain special.
+
+And you will always remain
+
+the queen of this castle.
+
+👑
+
+</p>
+
+<div class="signature">
+
+Forever Yours,
+
+<br>
+
+Jinang ❤️
+
+</div>
+
+<div class="room-buttons">
+
+<button
+class="royal-btn"
+onclick="showRoom('castleRoom')">
+
+Back To Castle 🏰
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+FOOTER
+========================== -->
+
+<footer class="footer">
+
+<h3>
+Made With ❤️ For Swasti
+</h3>
+
 <p>
-
-For My Queen Swasti
-
+A Royal Love Story
+Inside One Castle
 </p>
 
 </footer>
@@ -1093,3 +1073,5 @@ For My Queen Swasti
 
 </body>
 </html>
+```
+
