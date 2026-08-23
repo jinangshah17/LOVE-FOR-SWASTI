@@ -1787,3 +1787,20 @@ transform:rotate(90deg);
 }
 
 }
+@media(max-width:768px){
+
+.hero,
+#queenRoom,
+.reasons-room,
+.letters-room,
+.garden-room,
+.dream-room,
+.tower-room{
+
+background-position:center center;
+background-size:cover;
+background-attachment:scroll;
+
+}
+
+}
